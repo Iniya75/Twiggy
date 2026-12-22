@@ -4,6 +4,7 @@ Tests that change prices, availability or time do so only in the temporary datab
 """
 
 import os
+import signal
 import socket
 import subprocess
 import sys
@@ -12,6 +13,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from decimal import Decimal
+
 
 import httpx
 import pytest
@@ -530,6 +532,7 @@ def test_two_workers_and_a_cancel_stay_consistent(url, db, dish):
         assert seen[-1] == "CANCELLED"
 
 
+
 def test_worker_process_runs_and_stops_cleanly(url, db, dish):
     client, order_id = new_order(url, dish)
     settings = db.settings
@@ -542,20 +545,44 @@ def test_worker_process_runs_and_stops_cleanly(url, db, dish):
         "SIMULATOR_INTERVAL_SECONDS": "0",
         "SIMULATOR_POLL_SECONDS": "0.1",
     }
+
     worker = subprocess.Popen(
         [sys.executable, "-m", "app.simulator.worker"],
         env=os.environ | env,
         stderr=subprocess.PIPE,
         text=True,
+        creationflags=(
+            subprocess.CREATE_NEW_PROCESS_GROUP
+            if sys.platform == "win32"
+            else 0
+        ),
     )
+
+    log = ""
     try:
         deadline = time.time() + 15
         while status(client, order_id) != "DELIVERED" and time.time() < deadline:
             time.sleep(0.1)
+
         assert status(client, order_id) == "DELIVERED"
+
     finally:
-        worker.terminate()
-        _, log = worker.communicate(timeout=10)
+        if worker.poll() is None:
+            if sys.platform == "win32":
+                worker.send_signal(signal.CTRL_BREAK_EVENT)
+            else:
+                worker.terminate()
+
+        try:
+            _, log = worker.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            worker.kill()
+            _, log = worker.communicate()
+            raise AssertionError(
+                f"Worker did not shut down gracefully. Log:\n{log}"
+            )
+
     assert "stopped" in log
+
     if sys.platform != "win32":
         assert worker.returncode == 0

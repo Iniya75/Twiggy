@@ -1,5 +1,6 @@
 """Request and response models for the catalogue and ETA endpoints."""
 
+from datetime import datetime
 from decimal import Decimal
 from typing import Annotated, Literal, Self
 
@@ -215,6 +216,10 @@ class EtaAssumptions(BaseModel):
 
 
 class EtaResponse(BaseModel):
+    confidence: str
+    reasons: list[str]
+    window_start: datetime
+    window_end: datetime
     restaurant_id: str
     orderable: bool
     destination: DestinationOut

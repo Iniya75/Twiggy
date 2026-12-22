@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-Phases 1-5: MySQL database, dataset import, authentication and profiles, restaurant search, menus, delivery ETA, cart, checkout, a simulated order lifecycle, backend food-safety guardrails and a Food Safety Passport. No real food is delivered and no money is charged. Run commands from the project root in PowerShell.
+Phases 1-7 (the Genie agent has not yet been run against live Gemini, see `docs/PROGRESS.md`): MySQL database, dataset import, authentication and profiles, restaurant search, menus, delivery ETA, cart, checkout, a simulated order lifecycle, backend food-safety guardrails, a Food Safety Passport, an MCP server and the Genie chat agent. No real food is delivered and no money is charged. Run commands from the project root in PowerShell.
 
 ## 1. Python
 ```
@@ -44,7 +44,7 @@ python -m app.scripts.import_dataset
 python -m app.scripts.import_dataset --verify-only
 python -m pytest -v
 ```
-Expect `imported` (or `skipped_unchanged`), then `verified`, then 319 passed. Database tests are **skipped** if MySQL is unreachable, so check that nothing was skipped.
+Expect `imported` (or `skipped_unchanged`), then `verified`, with no failures. Database tests are **skipped** if MySQL is unreachable, so check that nothing was skipped.
 
 ## 4. Run the API (from `backend/`)
 ```
@@ -103,4 +103,35 @@ PowerShell:
 ```powershell
 Invoke-RestMethod -Method Post http://localhost:8000/api/eval/token -ContentType "application/json" -Body '{"diet":"veg","allergens":["peanuts"],"city":"Bengaluru","budget":500}'
 ```
-The response is exactly `{"token":"..."}`. It is the bearer token for the REST API and for `/mcp` (the MCP server arrives in Phase 6). Each call creates a new user. `budget` may be omitted.
+The response is exactly `{"token":"..."}`. It is the bearer token for the REST API and for `/mcp`. Each call creates a new user. `budget` may be omitted.
+
+## 6. MCP server
+`uvicorn` in section 4 also serves MCP (Streamable HTTP, official SDK) at
+`http://localhost:8000/mcp`, with the same bearer token as the REST API.
+
+Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`,
+`place_order`, `track_order`, `cancel_order`, plus `update_cart_item`, `clear_cart` and
+`get_food_safety_passport`.
+
+With the server and worker running, check it with the official client (from `backend/`):
+```
+python -m app.scripts.mcp_check --url http://localhost:8000
+```
+MCP Inspector, Claude Desktop, Cursor and the tool reference: `docs/MCP_CLIENT_SETUP.md`.
+Reaching `/mcp` by a public name needs `MCP_ALLOWED_HOSTS`.
+
+## 7. Genie agent
+Run `python -m pip install -r backend/requirements.txt` again (adds `google-genai`), set
+`GEMINI_API_KEY` in `.env`, start the API, then from `backend/`:
+```
+python -m app.scripts.genie_chat
+```
+To try it without a key, set `AGENT_PROVIDER=test`; replies are labelled as mocked.
+Settings, API and safety rules: `docs/AGENT.md`. No new migration is needed.
+
+## Web app
+`cd frontend`, `npm install`, `npm run dev` (API on port 8000).
+
+Cart repair: `POST /api/cart/repair/suggestions` (read-only), then `POST /api/cart/repair/apply` with `{"dish_id","replacement_id"}` after user approval.
+
+Local ports: MySQL 3310, API 8002 (`uvicorn app.main:app --port 8002`), web 5173. Set `AGENT_MCP_URL=http://127.0.0.1:8002/mcp`.

@@ -1,10 +1,13 @@
 """ETA estimate for a restaurant, optionally for specific dishes."""
 
+from datetime import UTC, datetime
+
 from pymysql.connections import Connection
 
 from app.commerce.availability import is_orderable
 from app.config import EtaSettings
 from app.eta.calculator import estimate_eta
+from app.eta.confidence import assess
 from app.repositories import catalog
 from app.schemas.catalog import EtaAssumptions, EtaRequest, EtaResponse
 from app.services.catalog import (
@@ -52,7 +55,14 @@ def estimate(
         ctx.destination.lng,
         ctx.speed,
     )
+    confidence = assess(
+        _eta_out(breakdown, basis).total_minutes,
+        ctx.destination.is_real_address,
+        bool(body.dish_ids),
+        datetime.now(UTC),
+    )
     return EtaResponse(
+        **confidence,
         restaurant_id=body.restaurant_id,
         orderable=is_orderable(restaurant),
         destination=_destination_out(ctx.destination),

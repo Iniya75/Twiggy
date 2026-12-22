@@ -8,7 +8,9 @@
 | 3 Commerce API (catalogue, menus, ETA) | PASSED in Claude's sandbox. Not yet run on your machine. |
 | 4 Cart, checkout, simulator | PASSED in Claude's sandbox. Not yet run on your machine. |
 | 5 Guardrails and Food Safety Passport | PASSED in Claude's sandbox. Not yet run on your machine. |
-| 6-12 | NOT STARTED |
+| 6 MCP server | PASSED in Claude's sandbox (MySQL tests and Inspector run during Phase 7). Claude Desktop and Cursor not run. |
+| 7 Genie agent | IN PROGRESS. Built and tested with test providers; **live Gemini not run**, so the gate is not met. |
+| 8-12 | NOT STARTED |
 
 ## Files created
 - Root: `README.md`, `.env.example`, `.gitignore`, `.gitattributes`, `docker-compose.yml`, `.github/copilot-instructions.md`
@@ -29,7 +31,6 @@
 
 ## Known problems
 - README and data disagree on the spice range (1-5 vs 0-5).
-- Mandatory requirements document not provided.
 
 ## Remaining work
 - You: run the README steps and share the output.
@@ -201,3 +202,105 @@ Before changing anything, Phase 4 was re-run unchanged: 234 + 4 tests passed. In
 - Phase 6 calls `app.mcp_server.food_safety.register` on the product server, and must not expose
   profile update, order-budget change or high-value confirmation as tools.
 
+## Phase 6: MCP server
+
+Status: **IN PROGRESS**. Inspection was approved on 2026-12-22 with three decisions: high-value
+approval stays outside MCP; `update_cart_item` and `clear_cart` are added; flagged descriptions
+are withheld.
+
+### Implemented
+- Streamable HTTP at `/mcp` (official SDK 2.3.0, stateless), same JWT checks as REST.
+- The eight required tools, the two approved extras and the Phase 5 passport tool, with typed
+  inputs and outputs, over the existing services.
+- `python -m app.scripts.mcp_check`; `docs/MCP_CLIENT_SETUP.md`; `MCP_ALLOWED_HOSTS/ORIGINS`.
+- `track_order` without an id returns the latest order.
+
+### Files
+- New: `app/mcp_server/{server,transport,runtime,schemas,catalog_tools,cart_tools,order_tools}.py`,
+  `app/scripts/mcp_check.py`, `tests/{test_mcp_transport,test_mcp_server}.py`,
+  `docs/MCP_CLIENT_SETUP.md`
+- Changed: `app/{main,config}.py`, `app/database/connection.py`, `app/services/cart.py`,
+  `app/mcp_server/food_safety.py` (docstring), `pyproject.toml`, `.env.example`, `README.md`,
+  `ARCHITECTURE.md`, `docs/{SECURITY,PROGRESS}.md`
+
+### Run (Linux, Python 3.13.18; no MySQL, FastAPI or PyMySQL; package installs blocked)
+| Command or check | Result |
+|---|---|
+| `tests/test_mcp_transport.py` and `tests/test_guardrails.py` (`--noconftest`, stand-in PyMySQL) | 66 passed |
+| `mcp_check` against the real MCP code over fake in-memory services | All checks passed |
+| `python -m pytest scripts/tests` | 4 passed |
+| `ruff check` and `ruff format --check` | Clean |
+| `tests/test_mcp_server.py` and all other MySQL tests | **Not run** |
+| `app/main.py` started with FastAPI | **Not run** |
+| MCP Inspector, Claude Desktop, Cursor | **Not run** |
+
+### To close the gate
+1. `python -m pytest -v` in `backend/`: no failures and nothing skipped.
+2. `uvicorn` plus worker, then `python -m app.scripts.mcp_check`.
+3. MCP Inspector `tools/list` and one tool call.
+4. One Claude Desktop session.
+
+### Next phase prerequisites
+- Phase 7 connects Gemini through the official MCP client with the user's token. It needs
+  `GEMINI_API_KEY` in `.env` and a verified model name.
+
+## Phase 7: Gemini Genie agent
+
+Status: **IN PROGRESS** (2026-12-22). The gate needs one live Gemini run.
+
+Before changes, the Phase 6 project was run unchanged on MySQL 8.0.46: 357 + 4 tests passed,
+`mcp_check` passed, ruff clean. This closes the Phase 6 MySQL and startup items.
+
+### Implemented
+- `POST /api/genie/chat` and conversation listing; Gemini through `google-genai`; official MCP
+  client over Streamable HTTP with the user's token; schema conversion; bounded tool loop.
+- Stored multi-turn state, consent and replacement checks, app-built preview and receipt,
+  usage logging, labelled test provider, terminal client. No new migration.
+
+### Files
+- New: `app/agents/`, `app/{api,schemas,services}/genie.py`, `app/repositories/conversations.py`,
+  `app/scripts/genie_chat.py`, `tests/{test_agent,test_agent_units}.py`, `docs/AGENT.md`
+- Changed: `app/{main,config}.py`, `requirements.txt`, `.env.example`, `README.md`,
+  `ARCHITECTURE.md`, `docs/{API_REFERENCE,SECURITY,PROGRESS}.md`
+
+### Run (Linux, Python 3.12.3, MySQL 8.0.46, google-genai 3.12.0, mcp 2.3.0)
+| Command or check | Result |
+|---|---|
+| `python -m pytest` in `backend/` | 409 passed (357 earlier + 52 new) |
+| `python -m pytest scripts/tests` | 4 passed |
+| `ruff check` and `ruff format --check` | Clean |
+| 9 agent protections disabled one at a time | All made a test fail (one needed a test added) |
+| Live `uvicorn` + `genie_chat`, test provider | search, add, update, preview, yes, track succeeded |
+| `mcp_check`; Inspector CLI 0.16.8 `tools/list`, `tools/call` | Passed |
+| Real `google-genai` SDK against a local fake endpoint | Request, parsing, thought signature and error mapping passed |
+| **Live Gemini API** | **NOT RUN** (no key, no network access to it) |
+| Windows, Docker Compose, MySQL 8.4, Claude Desktop, Cursor | Not run |
+
+### To close the gate
+Set `GEMINI_API_KEY`, run `python -m app.scripts.genie_chat`, and try: find spicy veg food
+under 300; add a dish; make it two; swap it for something less spicy; order; yes.
+
+### Known inconsistencies
+- Dataset README gives spice 1-5; the data includes 0.
+- `IMPLEMENTATION_PLAN.md` keeps older phase numbers and folder names below its note.
+- `docker-compose.yml` starts only MySQL. No CI, frontend or Git repository yet.
+- Several documents listed in `CLAUDE.md` section 17 do not exist yet.
+- Streaming chat (`/api/genie/chat/stream`) is left for Phase 10.
+
+### Next phase prerequisites
+- A live Gemini run, then the React frontend (Phase 8). It needs CORS or a dev proxy.
+
+
+## Phase 8: React frontend (partial)
+Done: signup, login, restaurant search and vegetarian filter, menu, Safety Passport, cart, preview, confirmation, chat with tool trace, order history and polled tracking.
+Not done: landing, restaurant details, profile, budget optimizer, settings, recent conversations, streaming, voice, Lucide icons, tests.
+Not verified: no install, build or run (no package registry access).
+Run: `cd frontend && npm install && npm run build && npm run dev`
+
+## Phase 9 (partial)
+Added: POST /api/budget/optimize; confidence, reasons and arrival window on POST /api/eta/estimate; Tamil/English voice input and read-aloud; fuller Passport display.
+Not done: cart repair endpoints, MCP tools, agent integration, ETA confidence screen, integration tests.
+Not verified end to end.
+
+### Cart repair
+Added `POST /api/cart/repair/suggestions` and `/apply` with an approval screen. Ranking logic tested; API, database and UI not run. No MCP tools or Genie access yet.

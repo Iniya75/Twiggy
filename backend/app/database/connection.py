@@ -9,6 +9,9 @@ from pymysql.cursors import DictCursor
 
 from app.config import DatabaseSettings, load_database_settings
 
+# Duplicate key, lock wait timeout and deadlock: another request got there first.
+CONFLICT_ERRORS = {1062, 1205, 1213}
+
 
 def connect(settings: DatabaseSettings | None = None, *, use_database: bool = True) -> Connection:
     settings = settings or load_database_settings()

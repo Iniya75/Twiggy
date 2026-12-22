@@ -9,29 +9,40 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.agents.provider import Provider, build_provider
 from app.api import (
     auth,
+    budget,
     cart,
     eta,
     evaluation,
     food_safety,
+    genie,
     health,
     orders,
     profile,
+    repair,
     restaurants,
 )
 from app.commerce.availability import RestaurantClosed
 from app.commerce.errors import CommerceError
 from app.config import (
+    AgentSettings,
     CommerceSettings,
     DatabaseSettings,
     EtaSettings,
     JwtSettings,
+    McpSettings,
+    load_agent_settings,
     load_commerce_settings,
     load_database_settings,
     load_eta_settings,
     load_jwt_settings,
+    load_mcp_settings,
 )
+from app.database.connection import CONFLICT_ERRORS
+from app.mcp_server import transport
+from app.mcp_server.server import build_server
 
 logger = logging.getLogger("twiggy")
 
@@ -50,10 +61,6 @@ async def closed_error(_: Request, error: RestaurantClosed) -> JSONResponse:
     return JSONResponse({"code": "RESTAURANT_CLOSED", "detail": str(error)}, status_code=409)
 
 
-# Duplicate key, lock wait timeout and deadlock: another request got there first.
-CONFLICT_ERRORS = {1062, 1205, 1213}
-
-
 async def database_error(_: Request, error: pymysql.MySQLError) -> JSONResponse:
     if error.args and error.args[0] in CONFLICT_ERRORS:
         return JSONResponse(
@@ -69,6 +76,9 @@ def create_app(
     jwt_settings: JwtSettings | None = None,
     eta_settings: EtaSettings | None = None,
     commerce_settings: CommerceSettings | None = None,
+    mcp_settings: McpSettings | None = None,
+    agent_settings: AgentSettings | None = None,
+    agent_provider: Provider | None = None,
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -77,16 +87,22 @@ def create_app(
         app.state.jwt = jwt_settings or load_jwt_settings()
         app.state.eta = eta_settings or load_eta_settings()
         app.state.commerce = commerce_settings or load_commerce_settings()
-        yield
+        app.state.agent = agent_settings or load_agent_settings()
+        # None when Gemini is selected without a key: the rest of the app still runs.
+        app.state.provider = agent_provider or build_provider(app.state.agent)
+        mcp = build_server(app.state.database, app.state.jwt, app.state.eta, app.state.commerce)
+        async with transport.running(app, mcp, mcp_settings or load_mcp_settings()):
+            yield
 
     app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
     app.add_exception_handler(RequestValidationError, validation_error)
     app.add_exception_handler(pymysql.MySQLError, database_error)
     app.add_exception_handler(CommerceError, commerce_error)
     app.add_exception_handler(RestaurantClosed, closed_error)
-    routed = (health, auth, profile, evaluation, restaurants, eta, food_safety, cart, orders)
+    routed = (health, auth, profile, evaluation, restaurants, eta, food_safety, cart, orders, genie, budget, repair)
     for module in routed:
         app.include_router(module.router)
+    app.router.routes.append(transport.route())
     return app
 
 

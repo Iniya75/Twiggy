@@ -38,8 +38,16 @@ def run(database: DatabaseSettings, settings: CommerceSettings, stop: threading.
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     stop = threading.Event()
-    for name in (signal.SIGINT, signal.SIGTERM):
+
+    handled_signals = [signal.SIGINT, signal.SIGTERM]
+
+# Windows requires CTRL_BREAK_EVENT for graceful subprocess shutdown.
+    if hasattr(signal, "SIGBREAK"):
+        handled_signals.append(signal.SIGBREAK)
+
+    for name in handled_signals:
         signal.signal(name, lambda *_: stop.set())
+    
     settings = load_commerce_settings()
     logger.info("started; %ss per status", settings.simulator_interval_seconds)
     run(load_database_settings(), settings, stop)

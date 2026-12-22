@@ -4,6 +4,7 @@ import os
 import re
 from decimal import Decimal
 from pathlib import Path
+from typing import Literal
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
@@ -73,6 +74,30 @@ class EtaSettings(BaseModel):
     travel_speed_kmph: float = Field(default=20.0, gt=0, le=120)
 
 
+LOCAL_HOSTS = ("127.0.0.1:*", "localhost:*", "[::1]:*")
+LOCAL_ORIGINS = ("http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*")
+
+
+class McpSettings(BaseModel):
+    """Host and Origin values /mcp accepts (protection against DNS rebinding)."""
+
+    allowed_hosts: list[str] = Field(default_factory=lambda: list(LOCAL_HOSTS))
+    allowed_origins: list[str] = Field(default_factory=lambda: list(LOCAL_ORIGINS))
+
+
+def _listed(name: str) -> list[str]:
+    return [value.strip() for value in os.getenv(name, "").split(",") if value.strip()]
+
+
+def load_mcp_settings() -> McpSettings:
+    """Local values are always allowed; public names are added to them."""
+    load_dotenv(PROJECT_ROOT / ".env")
+    return McpSettings(
+        allowed_hosts=[*LOCAL_HOSTS, *_listed("MCP_ALLOWED_HOSTS")],
+        allowed_origins=[*LOCAL_ORIGINS, *_listed("MCP_ALLOWED_ORIGINS")],
+    )
+
+
 class CommerceSettings(BaseModel):
     """Checkout and order-simulator settings."""
 
@@ -99,3 +124,32 @@ def load_eta_settings() -> EtaSettings:
     load_dotenv(PROJECT_ROOT / ".env")
     speed = os.getenv("TRAVEL_SPEED_KMPH")
     return EtaSettings(travel_speed_kmph=speed) if speed else EtaSettings()
+
+
+class AgentSettings(BaseModel):
+    """Genie agent. The "test" provider is deterministic and must be chosen explicitly."""
+
+    model_config = ConfigDict(hide_input_in_errors=True)
+
+    provider: Literal["gemini", "test"] = "gemini"
+    api_key: SecretStr | None = None
+    model: str = Field(default="gemini-3.8-flash", min_length=1, max_length=100)
+    # The agent reaches the commerce tools only through this Streamable HTTP endpoint.
+    mcp_url: str = "http://127.0.0.1:8000/mcp"
+    timeout_seconds: int = Field(default=60, ge=1, le=300)
+    max_model_calls: int = Field(default=8, ge=1, le=20)
+    max_tool_calls: int = Field(default=12, ge=1, le=40)
+
+
+def load_agent_settings() -> AgentSettings:
+    load_dotenv(PROJECT_ROOT / ".env")
+    names = {
+        "provider": "AGENT_PROVIDER",
+        "api_key": "GEMINI_API_KEY",
+        "model": "GEMINI_MODEL",
+        "mcp_url": "AGENT_MCP_URL",
+        "timeout_seconds": "AGENT_TIMEOUT_SECONDS",
+        "max_model_calls": "AGENT_MAX_MODEL_CALLS",
+        "max_tool_calls": "AGENT_MAX_TOOL_CALLS",
+    }
+    return AgentSettings(**{f: os.environ[e] for f, e in names.items() if os.getenv(e)})

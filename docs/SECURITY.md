@@ -1,4 +1,4 @@
-# Security (as of Phase 5)
+# Security (as of Phase 6)
 
 ## In place
 - Passwords: Argon2id (argon2-cffi). Evaluation users store no usable hash and cannot log in.
@@ -87,3 +87,29 @@ Every diet is also subject to the declared allergens.
   three as tools.
 - `get_food_safety_passport` is implemented and tested, but `/mcp` is not served until Phase 6.
 
+## Added in Phase 6 (MCP)
+- `/mcp` accepts only a bearer token, checked by the same function as the REST API (signature,
+  issuer, audience, expiry, logout). No tool has a user id argument.
+- Stateless HTTP: there is no server-side MCP session to take over.
+- Host and Origin headers are checked (DNS rebinding). Only local names are allowed unless
+  `MCP_ALLOWED_HOSTS` and `MCP_ALLOWED_ORIGINS` add more.
+- Database and unexpected errors reach the client without their internal text.
+- Flagged restaurant descriptions are withheld from MCP results. Other catalogue text is still
+  untrusted data.
+- No tool can give the high-value approval or raise or remove an order budget.
+
+**Limit:** MCP cannot prove that a human said yes before `place_order`. The preview and single-use
+confirmation id stop blind, stale and replayed orders, but a client or model that ignores the
+instructions can preview and place by itself below the high-value threshold. A client with other
+ways to send HTTP requests and access to the token could also call the approval endpoint.
+
+## Genie agent (Phase 7)
+- Consent checks are in `app/agents/genie.py`, not in the prompt (`AGENT.md`).
+- Sent to Google: your messages, diet, allergens, city, default budget and tool results.
+  Not sent: email, name, street address, token or confirmation id.
+- Stored: conversation text and tool results in `conversations`. A pending confirmation id is
+  kept there in plain text until the next message (it expires in minutes, works once and needs
+  the owner's token). There is no conversation delete endpoint yet.
+- A client holding the user's token can call REST or MCP directly. The yes rule protects
+  against the model ordering by itself, not against a stolen token.
+- There is no rate limit on chat, so one user can use up the Gemini quota.

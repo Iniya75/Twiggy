@@ -134,3 +134,10 @@ It does not check availability, city or budget. 404 `DISH_NOT_FOUND`.
 Argument: `dish_id`. Same result, for the token's user. Registered by
 `app.mcp_server.food_safety.register`; the application serves `/mcp` from Phase 6.
 
+## Genie agent (Phase 7)
+`POST /api/genie/chat`, `GET /api/genie/conversations`, `GET /api/genie/conversations/{id}`.
+Bearer token required. Fields and errors: `AGENT.md`.
+
+## Budget optimizer
+`POST /api/budget/optimize` (Bearer): `{"budget": 500, "party_size": 3, "spice_max": 3}`.
+`POST /api/eta/estimate` now also returns `confidence`, `reasons`, `window_start`, `window_end`.

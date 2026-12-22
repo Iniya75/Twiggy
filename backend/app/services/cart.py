@@ -157,10 +157,34 @@ def remove_item(connection: Connection, user_id: int, dish_id: str) -> None:
         carts.changed(connection, cart_id)
 
 
-def clear(connection: Connection, user_id: int) -> None:
+def clear(connection: Connection, user_id: int, *, keep_budget: bool = False) -> None:
     with transaction(connection):
         carts.lock_user(connection, user_id)
         if cart := carts.active_cart(connection, user_id):
             carts.delete_lines(connection, cart["id"])
-            carts.set_budget(connection, cart["id"], None)  # clearing starts the order over
+            if not keep_budget:  # a direct user clear starts the order over
+                carts.set_budget(connection, cart["id"], None)
             carts.changed(connection, cart["id"])
+
+
+def replace_item(
+    connection: Connection,
+    settings: pricing.Settings,
+    user_id: int,
+    dish_id: str,
+    replacement_id: str,
+) -> None:
+    """Swap one line, keeping its quantity. Any failed check rolls the whole swap back."""
+    with transaction(connection):
+        carts.lock_user(connection, user_id)
+        cart_id = _own_line(connection, user_id, dish_id)
+        quantities = carts.lines(connection, cart_id)
+        if replacement_id in quantities:
+            raise CommerceError("ALREADY_IN_CART", "That dish is already in your cart")
+        restaurant_id = _check_dish(connection, user_id, replacement_id)
+        if restaurant_id != carts.active_cart(connection, user_id)["restaurant_id"]:
+            raise CommerceError("DIFFERENT_RESTAURANT", "Choose a dish from the same restaurant")
+        carts.delete_line(connection, cart_id, dish_id)
+        carts.set_line(connection, cart_id, replacement_id, quantities[dish_id])
+        _check_budget(connection, settings, user_id, cart_id)
+        carts.changed(connection, cart_id)

@@ -1,7 +1,6 @@
 """Optional MCP tool: get_food_safety_passport.
 
-register() adds the tool to an authenticated MCPServer. The application does not serve /mcp
-yet: Phase 6 builds that server, with the eight required tools, and calls register().
+register() adds the tool to an authenticated MCPServer; app/mcp_server/server.py calls it.
 """
 
 import asyncio
