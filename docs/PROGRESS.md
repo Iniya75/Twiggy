@@ -7,7 +7,8 @@
 | 2 Authentication and profiles | PASSED in Claude's sandbox. Not yet run on your machine. `/mcp` itself is Phase 6. |
 | 3 Commerce API (catalogue, menus, ETA) | PASSED in Claude's sandbox. Not yet run on your machine. |
 | 4 Cart, checkout, simulator | PASSED in Claude's sandbox. Not yet run on your machine. |
-| 5-12 | NOT STARTED |
+| 5 Guardrails and Food Safety Passport | PASSED in Claude's sandbox. Not yet run on your machine. |
+| 6-12 | NOT STARTED |
 
 ## Files created
 - Root: `README.md`, `.env.example`, `.gitignore`, `.gitattributes`, `docker-compose.yml`, `.github/copilot-instructions.md`
@@ -150,3 +151,53 @@ Before changing anything, Phase 3 was re-run unchanged: 175 + 4 tests passed.
 
 ### Next phase prerequisites
 - Phase 5 builds the Food Safety Passport on `guardrails/` and `services/pricing.py`.
+
+## Phase 5: guardrails and Food Safety Passport
+
+Before changing anything, Phase 4 was re-run unchanged: 234 + 4 tests passed. Inspection:
+`docs/reports/phase4_inspection.md`.
+
+### Implemented
+- Diet, allergen, Jain and unknown-data rules in one place; budget at cart, preview and
+  placement; `POST /api/food-safety/passport`; tool `get_food_safety_passport`.
+- Fixed: unusable allergen data caused a server error in the cart and could appear in an
+  allergic user's search; `HIGH_VALUE_THRESHOLD` could be raised above 2,000.
+
+### Behaviour changes
+- Menus are filtered by the profile by default (`compatible_only=false` lists everything).
+- Adding or increasing a cart item above the budget is now refused.
+- A budget sent with add, update or preview stays on the cart.
+
+### Files
+- New: `app/safety/`, `app/mcp_server/`, `app/guardrails/budget.py`,
+  `app/{api,services,schemas}/food_safety.py`, `migrations/007_cart_budget.sql`,
+  `tests/{test_guardrails,test_food_safety,test_mcp_food_safety}.py`,
+  `docs/reports/phase4_inspection.md`
+- Changed: `app/{main,config}.py`, `app/api/cart.py`, `app/guardrails/{allergens,diet}.py`,
+  `app/repositories/{carts,catalog}.py`, `app/schemas/{catalog,commerce}.py`,
+  `app/services/{cart,catalog,checkout,pricing}.py`,
+  `tests/{conftest,test_auth,test_catalog,test_checkout,test_database}.py` (migration 007,
+  menu default, cart budget, one lint comment), `README.md`, `ARCHITECTURE.md`,
+  `docs/{SECURITY,API_REFERENCE,DATABASE_SCHEMA,PROGRESS}.md`
+
+### Run (Linux, Python 3.12.3, MySQL 8.0.46)
+| Command or check | Result |
+|---|---|
+| `python -m pytest` in `backend/` | 319 passed, three runs in a row |
+| `python -m pytest scripts/tests` | 4 passed |
+| `ruff check app tests` | Clean |
+| `ruff format --check app tests ../scripts` | Clean |
+| Upgrade of a Phase 4 database, then `--verify-only` | 007 applied; verified |
+| Live `uvicorn`: eval token, passport, no token | 200 / 200 / 401; token not in the log |
+| 11 protections disabled one at a time | All 11 made a test fail |
+| Windows, Docker Compose, MySQL 8.4, MCP Inspector | Not run |
+
+### Not implemented or limited
+- `/mcp` is not served; the eight required tools are Phase 6.
+- No Gemini integration, so model-level prompt injection is not tested.
+- The dataset has no ingredient lists or kitchen data.
+
+### Next phase prerequisites
+- Phase 6 calls `app.mcp_server.food_safety.register` on the product server, and must not expose
+  profile update, order-budget change or high-value confirmation as tools.
+

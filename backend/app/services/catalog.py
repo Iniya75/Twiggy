@@ -11,7 +11,12 @@ from app.config import EtaSettings
 from app.eta.calculator import EtaBreakdown, estimate_eta
 from app.eta.destinations import Destination, resolve_destination
 from app.guardrails.allergens import canonical_allergens
-from app.guardrails.diet import allowed_veg_types, classify_dish, requires_jain_friendly
+from app.guardrails.diet import (
+    EGG_FREE_DIETS,
+    allowed_veg_types,
+    classify_dish,
+    requires_jain_friendly,
+)
 from app.repositories import catalog, profiles
 from app.repositories.search_text import normalise
 from app.schemas.catalog import (
@@ -124,6 +129,7 @@ def _dish_filter(
         jain_friendly=params.jain_friendly
         or (use_profile and requires_jain_friendly(profile["diet"])),
         excluded_allergens=allergens,
+        egg_free=use_profile and profile["diet"] in EGG_FREE_DIETS,
         max_price=params.max_price,
         spice_min=params.spice_min,
         spice_max=params.spice_max,

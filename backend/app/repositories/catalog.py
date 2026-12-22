@@ -9,6 +9,7 @@ from typing import Any
 from pymysql.connections import Connection
 
 from app.database.queries import fetch_all, fetch_one
+from app.guardrails.allergens import KNOWN_ALLERGENS, read_dish_allergens
 from app.repositories.search_text import like_pattern, normalise
 
 RESTAURANT_COLUMNS = (
@@ -34,6 +35,7 @@ class DishFilter:
     veg_types: tuple[str, ...] | None = None  # () matches nothing
     jain_friendly: bool = False  # True: only dishes marked jain_friendly
     excluded_allergens: tuple[str, ...] = ()
+    egg_free: bool = False  # True: nothing that lists egg, whatever its veg_type
     max_price: Decimal | None = None
     spice_min: int | None = None
     spice_max: int | None = None
@@ -60,8 +62,16 @@ def dish_conditions(f: DishFilter, alias: str = "d") -> tuple[list[str], list[An
     if f.jain_friendly:
         parts.append(f"{alias}.jain_friendly = 1")
     if f.excluded_allergens:
-        parts.append(f"NOT JSON_OVERLAPS({alias}.allergens, CAST(%s AS JSON))")
+        # Keep a dish only if its data is a list of recognised values with no conflict.
+        parts.append(
+            f"JSON_TYPE({alias}.allergens) = 'ARRAY'"
+            f" AND JSON_CONTAINS(CAST(%s AS JSON), {alias}.allergens)"
+            f" AND NOT JSON_OVERLAPS({alias}.allergens, CAST(%s AS JSON))"
+        )
+        params.append(json.dumps(list(KNOWN_ALLERGENS)))
         params.append(json.dumps(list(f.excluded_allergens)))
+    if f.egg_free:
+        parts.append(f"NOT JSON_CONTAINS({alias}.allergens, JSON_QUOTE('egg'))")
     if f.max_price is not None:
         parts.append(f"{alias}.price <= %s")
         params.append(f.max_price)
@@ -75,7 +85,7 @@ def dish_conditions(f: DishFilter, alias: str = "d") -> tuple[list[str], list[An
 
 
 def _dish(row: dict[str, Any]) -> dict[str, Any]:
-    row["allergens"] = json.loads(row["allergens"])
+    row["allergens"] = read_dish_allergens(json.loads(row["allergens"])).listed
     row["jain_friendly"] = bool(row["jain_friendly"])
     return row
 

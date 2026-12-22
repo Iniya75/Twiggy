@@ -9,9 +9,3 @@ dist/
 .env.*
 !.env.example
 *.log
-# IDE
-.vscode/
-.idea/
-
-# Python artifacts
-*.pyc

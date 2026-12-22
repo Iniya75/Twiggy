@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-Phases 1-4: MySQL database, dataset import, authentication and profiles, restaurant search, menus, delivery ETA, cart, checkout and a simulated order lifecycle. No real food is delivered and no money is charged. Run commands from the project root in PowerShell.
+Phases 1-5: MySQL database, dataset import, authentication and profiles, restaurant search, menus, delivery ETA, cart, checkout, a simulated order lifecycle, backend food-safety guardrails and a Food Safety Passport. No real food is delivered and no money is charged. Run commands from the project root in PowerShell.
 
 ## 1. Python
 ```
@@ -44,7 +44,7 @@ python -m app.scripts.import_dataset
 python -m app.scripts.import_dataset --verify-only
 python -m pytest -v
 ```
-Expect `imported` (or `skipped_unchanged`), then `verified`, then 234 passed. Database tests are **skipped** if MySQL is unreachable, so check that nothing was skipped.
+Expect `imported` (or `skipped_unchanged`), then `verified`, then 319 passed. Database tests are **skipped** if MySQL is unreachable, so check that nothing was skipped.
 
 ## 4. Run the API (from `backend/`)
 ```
@@ -65,6 +65,7 @@ Interactive docs: http://localhost:8000/docs
 | `GET /api/restaurants/{id}` | Bearer | Restaurant details |
 | `GET /api/restaurants/{id}/menu` | Bearer | Original dish data with profile fit and ETA |
 | `POST /api/eta/estimate` | Bearer | Prep time + travel time estimate |
+| `POST /api/food-safety/passport` | Bearer | Diet and allergen assessment of one dish |
 
 Catalogue filters, ETA assumptions and examples: `docs/API_REFERENCE.md` and `docs/ETA.md`. Optional setting: `TRAVEL_SPEED_KMPH` (default 20).
 
@@ -86,6 +87,11 @@ python -m app.simulator.worker
 | `GET /api/orders`, `GET /api/orders/{id}`, `POST /api/orders/{id}/cancel` | History, tracking, cancellation |
 
 Rules and error codes: `docs/API_REFERENCE.md`.
+
+Upgrading from Phase 4: run `python -m app.scripts.migrate` once. Data is kept.
+
+`PUT /api/cart/budget` sets or removes the limit for the current order. A budget sent with add,
+update or preview can only tighten it. See `docs/SECURITY.md`.
 
 ## Evaluation token
 ```bash

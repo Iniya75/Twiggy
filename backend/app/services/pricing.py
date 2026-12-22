@@ -16,9 +16,12 @@ from app.commerce.errors import CommerceError
 from app.config import CommerceSettings, EtaSettings
 from app.eta.calculator import estimate_eta
 from app.eta.destinations import Destination, resolve_destination
-from app.guardrails.diet import classify_dish
+from app.guardrails.allergens import read_dish_allergens
+from app.guardrails.budget import effective_budget, exceeds
+from app.guardrails.diet import blocking_unknowns, classify_dish
 from app.repositories import carts, catalog
 from app.repositories.search_text import normalise
+from app.safety.passport import status_for
 from app.schemas.catalog import DestinationOut, EtaOut
 from app.schemas.commerce import Line, RestaurantRef
 
@@ -50,30 +53,53 @@ def city_problem(profile: dict[str, Any], restaurant: dict[str, Any]) -> Commerc
     return None
 
 
-def dish_problems(profile: dict[str, Any], dish: dict[str, Any]) -> list[CommerceError]:
-    _, reasons = classify_dish(
+def _dish_allergens(dish: dict[str, Any]) -> object:
+    return None if dish["allergens"] is None else json.loads(dish["allergens"])
+
+
+def _jain_friendly(dish: dict[str, Any]) -> bool | None:
+    return None if dish["jain_friendly"] is None else bool(dish["jain_friendly"])
+
+
+def _classify(profile: dict[str, Any], dish: dict[str, Any]) -> tuple[str, list[str]]:
+    return classify_dish(
         profile["diet"],
         profile["allergens"],
         veg_type=dish["veg_type"],
-        jain_friendly=bool(dish["jain_friendly"]),
-        dish_allergens=json.loads(dish["allergens"]),
+        jain_friendly=_jain_friendly(dish),
+        dish_allergens=_dish_allergens(dish),
     )
+
+
+def dish_problems(profile: dict[str, Any], dish: dict[str, Any]) -> list[CommerceError]:
+    _, reasons = _classify(profile, dish)
+    conflict = f"{dish['name']} conflicts with your profile"
+    unverified = f"{dish['name']} cannot be verified against your profile"
     problems = []
-    for code, matches in (
-        ("ALLERGEN_CONFLICT", [r for r in reasons if r.startswith("contains_allergen:")]),
-        ("DIET_CONFLICT", [r for r in reasons if r.startswith(("diet_", "not_marked_"))]),
+    for code, message, matches in (
+        ("ALLERGEN_CONFLICT", conflict, [r for r in reasons if r.startswith("contains_")]),
+        ("DIET_CONFLICT", conflict, [r for r in reasons if r.startswith(("diet_", "not_"))]),
+        (
+            "NEEDS_VERIFICATION",
+            unverified,
+            blocking_unknowns(profile["diet"], profile["allergens"], reasons),
+        ),
     ):
         if matches:
-            problems.append(
-                CommerceError(
-                    code,
-                    f"{dish['name']} conflicts with your profile",
-                    422,
-                    dish_id=dish["id"],
-                    reasons=matches,
-                )
-            )
+            problems.append(CommerceError(code, message, 422, dish_id=dish["id"], reasons=matches))
     return problems
+
+
+def budget_problem(total: Decimal, budget: Decimal | None) -> CommerceError | None:
+    if not exceeds(total, budget):
+        return None
+    return CommerceError(
+        "BUDGET_EXCEEDED",
+        f"Total {total:.2f} is above your budget of {budget:.2f}",
+        422,
+        total=float(total),
+        budget=float(budget),
+    )
 
 
 @dataclass
@@ -128,7 +154,7 @@ class Quote:
                         f"{i.unit_price:.2f}",
                         i.veg_type,
                         i.jain_friendly,
-                        sorted(i.allergens),
+                        None if i.allergens is None else sorted(i.allergens),
                     ]
                     for i in self.items
                 ],
@@ -157,8 +183,7 @@ def quote(
     lock: bool = False,
 ) -> Quote:
     profile = load_profile(connection, user_id, lock=lock)
-    limits = [b for b in (profile["default_budget"], request_budget) if b is not None]
-    budget = min(limits) if limits else None
+    budget = effective_budget(profile["default_budget"], request_budget)
     if not quantities:
         zero = Decimal(0)
         return Quote(profile, None, [], zero, zero, zero, budget, None, None, None, [])
@@ -196,22 +221,15 @@ def quote(
                 line_total=dish["price"] * quantity,
                 veg_type=dish["veg_type"],
                 jain_friendly=bool(dish["jain_friendly"]),
-                allergens=json.loads(dish["allergens"]),
+                allergens=read_dish_allergens(_dish_allergens(dish)).listed,
+                safety_status=status_for(*_classify(profile, dish)),
             )
         )
     subtotal = sum((i.line_total for i in items), Decimal(0))
     fee = settings.commerce.delivery_fee
     total = subtotal + fee
-    if budget is not None and total > budget:
-        problems.append(
-            CommerceError(
-                "BUDGET_EXCEEDED",
-                f"Total {total:.2f} is above your budget of {budget:.2f}",
-                422,
-                total=float(total),
-                budget=float(budget),
-            )
-        )
+    if over := budget_problem(total, budget):
+        problems.append(over)
 
     destination = resolve_destination(
         request_lat=None,

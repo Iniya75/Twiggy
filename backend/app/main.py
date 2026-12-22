@@ -9,7 +9,17 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import auth, cart, eta, evaluation, health, orders, profile, restaurants
+from app.api import (
+    auth,
+    cart,
+    eta,
+    evaluation,
+    food_safety,
+    health,
+    orders,
+    profile,
+    restaurants,
+)
 from app.commerce.availability import RestaurantClosed
 from app.commerce.errors import CommerceError
 from app.config import (
@@ -74,7 +84,8 @@ def create_app(
     app.add_exception_handler(pymysql.MySQLError, database_error)
     app.add_exception_handler(CommerceError, commerce_error)
     app.add_exception_handler(RestaurantClosed, closed_error)
-    for module in (health, auth, profile, evaluation, restaurants, eta, cart, orders):
+    routed = (health, auth, profile, evaluation, restaurants, eta, food_safety, cart, orders)
+    for module in routed:
         app.include_router(module.router)
     return app
 

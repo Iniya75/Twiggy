@@ -1,5 +1,6 @@
 """Cart SQL. Every query is scoped by the authenticated user's id or their own cart id."""
 
+from decimal import Decimal
 from typing import Any
 
 from pymysql.connections import Connection
@@ -24,7 +25,8 @@ def checkout_profile(connection: Connection, user_id: int, *, lock: bool) -> dic
 def active_cart(connection: Connection, user_id: int) -> dict[str, Any] | None:
     return fetch_one(
         connection,
-        "SELECT id, restaurant_id, version FROM carts WHERE user_id = %s AND status = 'active'",
+        "SELECT id, restaurant_id, version, request_budget FROM carts"
+        " WHERE user_id = %s AND status = 'active'",
         (user_id,),
     )
 
@@ -91,6 +93,10 @@ def set_restaurant(connection: Connection, cart_id: int, restaurant_id: str) -> 
     execute(
         connection, "UPDATE carts SET restaurant_id = %s WHERE id = %s", (restaurant_id, cart_id)
     )
+
+
+def set_budget(connection: Connection, cart_id: int, budget: Decimal | None) -> None:
+    execute(connection, "UPDATE carts SET request_budget = %s WHERE id = %s", (budget, cart_id))
 
 
 def mark_ordered(connection: Connection, cart_id: int) -> None:

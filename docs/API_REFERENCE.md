@@ -1,4 +1,4 @@
-# API reference (Phases 3 and 4)
+# API reference (Phases 3 to 5)
 
 All routes below need `Authorization: Bearer <token>` (401 otherwise). Interactive docs:
 `/docs`. Auth, profile and health routes are in `README.md`.
@@ -45,11 +45,11 @@ Official fields plus `dish_count`, prep and price ranges, `eta` (fastest menu di
 Official dish fields: `id`, `restaurant_id`, `name`, `veg_type`, `jain_friendly`,
 `spice_level`, `allergens`, `price`, `prep_minutes`, `rating`. The dataset has no dish
 description, so none is returned. Added per dish: `eta` and `profile_fit`
-(`compatible`, `incompatible` with `reasons`, or `unverified` when diet or allergens are not
-declared).
+(`compatible`, `incompatible` with `reasons`, or `unverified` when the profile or the dish data
+is incomplete).
 
 Parameters: `vegetarian`, `jain_friendly`, `max_price`, `spice_min`, `spice_max`,
-`compatible_only` (also apply the profile as a filter), `dest_lat`/`dest_lng`,
+`compatible_only` (default `true`: the profile filters the menu; `false` lists every dish), `dest_lat`/`dest_lng`,
 `sort` (`id` default, `price_asc`, `price_desc`, `rating_desc`, `name_asc`), `page`,
 `page_size`. Also returns `orderable`.
 
@@ -75,15 +75,20 @@ and unknown fields are rejected. A guessed id belonging to another user returns 
 | Route | Body | Notes |
 |---|---|---|
 | `GET /api/cart` | | Current prices, fee, total, ETA, and `issues` that would block checkout |
-| `POST /api/cart/items` | `{"dish_id":"D0001","quantity":1}` | Adds to the line; 1-50 per dish |
-| `PATCH /api/cart/items/{item_id}` | `{"quantity":2}` | Sets the quantity; `item_id` is the dish id |
+| `POST /api/cart/items` | `{"dish_id":"D0001","quantity":1,"budget":400}` | Adds to the line; 1-50 per dish; `budget` optional |
+| `PATCH /api/cart/items/{item_id}` | `{"quantity":2}` | Sets the quantity; `item_id` is the dish id; `budget` optional |
+| `PUT /api/cart/budget` | `{"budget":600}` or `{"budget":null}` | Explicitly replaces or removes the order limit |
 | `DELETE /api/cart/items/{item_id}` | | Always allowed |
 | `POST /api/cart/clear` | | Empties the cart |
 
-One restaurant per cart. Adding and updating check availability, city, diet and allergens.
+One restaurant per cart. Adding and updating check availability, city, diet, allergens and
+budget. Lowering a quantity is not refused for budget. Each cart line has a `safety_status`.
+
+A `budget` sent with add, update or preview is saved on the cart and can only tighten the limit.
+The profile budget always applies.
 
 ## Checkout
-1. `POST /api/orders/preview`, optional `{"budget": 400}` (can only tighten the profile budget).
+1. `POST /api/orders/preview`, optional `{"budget": 400}` (can only tighten the limit in force).
    Returns items, prices, fee, total, ETA, address, validation results, `confirmation_id`,
    `expires_at` and `requires_high_value_confirmation`. A newer preview replaces the older one.
 2. Only if the total is above the threshold: `POST /api/orders/confirm-high-value` with
@@ -105,4 +110,27 @@ Errors are `{"code": "...", "detail": "..."}` (authentication and input validati
 |---|---|
 | 404 | `DISH_NOT_FOUND`, `ITEM_NOT_IN_CART`, `CONFIRMATION_NOT_FOUND`, `ORDER_NOT_FOUND`, `PROFILE_MISSING` |
 | 409 | `RESTAURANT_CLOSED`, `DIFFERENT_RESTAURANT`, `CONFIRMATION_USED`, `CONFIRMATION_INVALIDATED`, `CONFIRMATION_EXPIRED`, `CONFIRMATION_STALE`, `PRICE_CHANGED`, `HIGH_VALUE_CONFIRMATION_REQUIRED`, `HIGH_VALUE_NOT_REQUIRED`, `IDEMPOTENCY_KEY_REUSED`, `NOT_CANCELLABLE`, `CONFLICT` |
-| 422 | `CART_EMPTY`, `CITY_REQUIRED`, `OUTSIDE_DELIVERY_CITY`, `PROFILE_INCOMPLETE`, `DIET_CONFLICT`, `ALLERGEN_CONFLICT`, `BUDGET_EXCEEDED`, `QUANTITY_LIMIT`, `TOTAL_MISMATCH` |
+| 422 | `CART_EMPTY`, `CITY_REQUIRED`, `OUTSIDE_DELIVERY_CITY`, `PROFILE_INCOMPLETE`, `NEEDS_VERIFICATION`, `DIET_CONFLICT`, `ALLERGEN_CONFLICT`, `BUDGET_EXCEEDED`, `QUANTITY_LIMIT`, `TOTAL_MISMATCH` |
+
+# Food Safety Passport (Phase 5)
+
+## POST /api/food-safety/passport
+Bearer token required. Body: `{"dish_id": "D0001"}`. Extra fields are rejected: diet and
+allergens always come from the signed-in user's profile.
+
+Returns `dish_id`, `dish_name`, `restaurant_id`, `status`, `reasons`, `diet`, `allergens`,
+`jain`, `ingredient_metadata`, `cross_contamination` and `validated_at` (UTC).
+
+| `status` | Meaning |
+|---|---|
+| `REJECTED_ALLERGEN` | A listed allergen matches the profile (reported ahead of diet) |
+| `REJECTED_DIET` | The dish does not fit the diet |
+| `NEEDS_VERIFICATION` | Dish data or profile is incomplete |
+| `PASSED_METADATA_CHECKS` | No conflict in the listed metadata; not a kitchen safety guarantee |
+
+It does not check availability, city or budget. 404 `DISH_NOT_FOUND`.
+
+## MCP tool `get_food_safety_passport`
+Argument: `dish_id`. Same result, for the token's user. Registered by
+`app.mcp_server.food_safety.register`; the application serves `/mcp` from Phase 6.
+

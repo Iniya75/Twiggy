@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Path
 
 from app.api.dependencies import CommerceConfig, CurrentUser, Database, EtaConfig
-from app.schemas.commerce import AddItemRequest, CartOut, UpdateItemRequest
+from app.schemas.commerce import AddItemRequest, BudgetRequest, CartOut, UpdateItemRequest
 from app.services import cart, pricing
 
 router = APIRouter(prefix="/api/cart", tags=["cart"])
@@ -26,7 +26,7 @@ def view_cart(user: CurrentUser, connection: Database, settings: Pricing) -> Car
 def add_item(
     body: AddItemRequest, user: CurrentUser, connection: Database, settings: Pricing
 ) -> CartOut:
-    cart.add_item(connection, user.user_id, body.dish_id, body.quantity)
+    cart.add_item(connection, settings, user.user_id, body.dish_id, body.quantity, body.budget)
     return cart.view(connection, settings, user.user_id)
 
 
@@ -38,7 +38,16 @@ def update_item(
     connection: Database,
     settings: Pricing,
 ) -> CartOut:
-    cart.update_item(connection, user.user_id, item_id, body.quantity)
+    cart.update_item(connection, settings, user.user_id, item_id, body.quantity, body.budget)
+    return cart.view(connection, settings, user.user_id)
+
+
+@router.put("/budget", response_model=CartOut)
+def set_budget(
+    body: BudgetRequest, user: CurrentUser, connection: Database, settings: Pricing
+) -> CartOut:
+    """For a direct user action. Do not expose this to an AI agent as a tool."""
+    cart.set_budget(connection, user.user_id, body.budget)
     return cart.view(connection, settings, user.user_id)
 
 

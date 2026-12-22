@@ -381,9 +381,11 @@ def test_budget(url, dish):
     add(client, dish["id"])
     assert preview(client).status_code == 200  # exactly the budget is allowed
     assert code(preview(client, budget=price - 1)) == "BUDGET_EXCEEDED"
-    add(client, dish["id"])
+    assert code(add(client, dish["id"])) == "BUDGET_EXCEEDED"  # refused at the cart
+    assert client.get("/api/cart").json()["items"][0]["quantity"] == 1
+    # The tighter limit sent with a preview stays in force; a larger one cannot loosen it.
     assert code(preview(client)) == "BUDGET_EXCEEDED"
-    assert code(preview(client, budget=100000)) == "BUDGET_EXCEEDED"  # cannot loosen
+    assert code(preview(client, budget=100000)) == "BUDGET_EXCEEDED"
 
 
 def test_high_value_needs_a_separate_confirmation(url, dish):

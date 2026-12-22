@@ -9,6 +9,7 @@ from typing import Annotated, Literal
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 from app.schemas.catalog import DestinationOut, EtaOut, Money
+from app.schemas.food_safety import PassportStatus
 from app.schemas.profile import Budget
 
 DishId = Annotated[str, Field(pattern=r"^D\d{4}$")]
@@ -33,10 +34,18 @@ class Request(BaseModel):
 class AddItemRequest(Request):
     dish_id: DishId
     quantity: Quantity = 1
+    # A limit for this order. It can only tighten the one already in force.
+    budget: Budget | None = None
 
 
 class UpdateItemRequest(Request):
     quantity: Quantity
+    budget: Budget | None = None
+
+
+class BudgetRequest(Request):
+    # An explicit change by the user. null removes the order limit; the profile budget stays.
+    budget: Budget | None
 
 
 class PreviewRequest(Request):
@@ -72,7 +81,8 @@ class Line(BaseModel):
     line_total: Money
     veg_type: str
     jain_friendly: bool
-    allergens: list[str]
+    allergens: list[str] | None  # None means the allergen data is unusable
+    safety_status: PassportStatus
 
 
 class Priced(BaseModel):
@@ -93,7 +103,7 @@ class CartOut(Priced):
 
 
 class Validation(BaseModel):
-    status: Literal["PASSED_METADATA_CHECKS"]
+    status: Literal["PASSED_METADATA_CHECKS", "NEEDS_VERIFICATION"]
     profile_diet: str | None = None
     profile_allergens: list[str] | None = None
     note: str

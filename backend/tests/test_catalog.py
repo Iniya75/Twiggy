@@ -632,7 +632,7 @@ def test_menu_labels_each_dish_against_the_profile(client):
     menu = client.get(
         f"/api/restaurants/{peanut_dish['restaurant_id']}/menu",
         headers=user,
-        params={"page_size": 100},
+        params={"page_size": 100, "compatible_only": "false"},
     ).json()
     labels = {i["id"]: i["profile_fit"] for i in menu["items"]}
     assert labels[peanut_dish["id"]] == {
@@ -652,13 +652,17 @@ def test_compatible_only_applies_the_profile_to_the_menu(client):
     rid = next(d for d in DISHES if "peanut" in d["allergens"] and d["veg_type"] == "veg")[
         "restaurant_id"
     ]
-    everything = client.get(f"/api/restaurants/{rid}/menu", headers=user).json()
+    default = client.get(f"/api/restaurants/{rid}/menu", headers=user).json()
+    everything = client.get(
+        f"/api/restaurants/{rid}/menu", headers=user, params={"compatible_only": "false"}
+    ).json()
     only = client.get(
         f"/api/restaurants/{rid}/menu", headers=user, params={"compatible_only": "true"}
     ).json()
     want = [d for d in MENU[rid] if d["veg_type"] == "veg" and "peanut" not in d["allergens"]]
     assert sorted(ids(only["items"])) == sorted(d["id"] for d in want)
     assert everything["total"] == 25
+    assert sorted(ids(default["items"])) == sorted(ids(only["items"]))  # filtered by default
     assert {i["profile_fit"]["status"] for i in only["items"]} == {"compatible"}
 
 

@@ -25,7 +25,7 @@ def test_db():
         base = load_database_settings()
         with open_connection(base, use_database=False):
             pass
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001 (any failure means: skip)
         pytest.skip(f"MySQL not available: {type(error).__name__}")
     name = f"twiggy_genie_test_{uuid.uuid4().hex[:10]}"
     settings = base.model_copy(update={"database": name})

@@ -13,6 +13,7 @@ from pymysql.connections import Connection
 
 from app.commerce.errors import CommerceError
 from app.database.transaction import transaction
+from app.guardrails.budget import effective_budget
 from app.repositories import carts, orders
 from app.schemas.commerce import (
     ALLERGEN_NOTICE,
@@ -21,6 +22,7 @@ from app.schemas.commerce import (
     PreviewOut,
     Validation,
 )
+from app.services import cart as cart_service
 from app.services import pricing
 
 # Failures after which the confirmation can never be used, even if values change back.
@@ -34,6 +36,7 @@ def preview(
     budget: Decimal | None,
 ) -> PreviewOut:
     token = secrets.token_urlsafe(32)
+    cart_service.tighten_budget(connection, user_id, budget)
     with transaction(connection):
         carts.lock_user(connection, user_id)
         cart = carts.active_cart(connection, user_id)
@@ -46,7 +49,7 @@ def preview(
             user_id,
             quantities,
             cart["restaurant_id"],
-            request_budget=budget,
+            request_budget=cart["request_budget"],
             lock=True,
         )
         for problem in quote.problems:
@@ -61,22 +64,28 @@ def preview(
             pricing.digest(snapshot),
             snapshot,
             quote.total,
-            budget,
+            cart["request_budget"],
             settings.commerce.confirmation_ttl_seconds,
         )
     high = quote.total > settings.commerce.high_value_threshold
+    # Only a user with no dependent restriction can reach here with an unverified item.
+    checked = (
+        "NEEDS_VERIFICATION"
+        if any(i.safety_status == "NEEDS_VERIFICATION" for i in quote.items)
+        else "PASSED_METADATA_CHECKS"
+    )
     return PreviewOut(
         **quote.public(),
         confirmation_id=token,
         expires_at=expires_at,
         delivery_address=quote.address,
         dietary_validation=Validation(
-            status="PASSED_METADATA_CHECKS",
+            status=checked,
             profile_diet=quote.profile["diet"],
             note="Based on the catalogue's veg_type and jain_friendly fields.",
         ),
         allergen_validation=Validation(
-            status="PASSED_METADATA_CHECKS",
+            status=checked,
             profile_allergens=quote.profile["allergens"],
             note=ALLERGEN_NOTICE,
         ),
@@ -166,7 +175,7 @@ def place_order(
                 user_id,
                 carts.lines(connection, cart["id"]),
                 cart["restaurant_id"],
-                request_budget=row["request_budget"],
+                request_budget=effective_budget(row["request_budget"], cart["request_budget"]),
                 lock=True,
             )
             # Safety and availability first, then the price snapshot, then the budget.

@@ -87,8 +87,9 @@ class DetailQuery(DestinationParams):
 class MenuQuery(PageParams, DestinationParams, DishFilterParams):
     model_config = ConfigDict(extra="forbid")
 
-    # True also applies the signed-in user's diet and allergens as a filter.
-    compatible_only: bool = False
+    # The signed-in user's diet and allergens filter the menu. Sending false is an explicit
+    # request to browse everything; incompatible dishes are then labelled in profile_fit.
+    compatible_only: bool = True
     sort: MenuSort = "id"
 
 
@@ -172,7 +173,7 @@ class DishOut(BaseModel):
     veg_type: VegType
     jain_friendly: bool
     spice_level: int
-    allergens: list[str]  # as supplied; [] means none listed, not a guarantee
+    allergens: list[str] | None  # as supplied; [] = none listed, None = unknown
     price: Money
     prep_minutes: int
     rating: Rating

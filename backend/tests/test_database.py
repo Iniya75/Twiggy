@@ -20,7 +20,7 @@ def count(settings, table):
 
 
 def test_migrate_is_repeatable(test_db):
-    assert len(migrate(test_db)) == 6
+    assert len(migrate(test_db)) == 7
     assert migrate(test_db) == []
 
 
@@ -93,7 +93,10 @@ def test_tamil_text_and_parameters_are_safe(test_db):
     assert rows == [{"email": text}]
 
 
-@pytest.mark.parametrize("name", ["004_auth.sql", "005_catalog_indexes.sql", "006_checkout.sql"])
+@pytest.mark.parametrize(
+    "name",
+    ["004_auth.sql", "005_catalog_indexes.sql", "006_checkout.sql", "007_cart_budget.sql"],
+)
 def test_interrupted_migration_resumes(test_db, name):
     migrate(test_db)
     with open_connection(test_db) as connection, transaction(connection):

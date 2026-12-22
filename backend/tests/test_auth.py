@@ -312,6 +312,11 @@ def test_egg_diet_rows_are_migrated(test_db, monkeypatch, tmp_path):
         )
         connection.commit()
     monkeypatch.setattr(module, "MIGRATIONS_DIR", real)
-    assert migrate(test_db) == ["004_auth.sql", "005_catalog_indexes.sql", "006_checkout.sql"]
+    assert migrate(test_db) == [
+        "004_auth.sql",
+        "005_catalog_indexes.sql",
+        "006_checkout.sql",
+        "007_cart_budget.sql",
+    ]
     with open_connection(test_db) as connection:
         assert fetch_one(connection, "SELECT diet FROM user_profiles")["diet"] == "eggetarian"

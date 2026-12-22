@@ -79,7 +79,8 @@ class CommerceSettings(BaseModel):
     delivery_fee: Decimal = Field(default=Decimal(0), ge=0, max_digits=10, decimal_places=2)
     confirmation_ttl_seconds: int = Field(default=300, ge=1, le=3600)
     # Totals strictly above this need a second, separate confirmation.
-    high_value_threshold: Decimal = Field(default=Decimal(2000), gt=0)
+    # Configuration may lower the threshold, never raise it above 2000.
+    high_value_threshold: Decimal = Field(default=Decimal(2000), gt=0, le=2000)
     simulator_interval_seconds: int = Field(default=30, ge=0, le=86400)
     simulator_poll_seconds: float = Field(default=2.0, gt=0, le=60)
 

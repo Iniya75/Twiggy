@@ -54,3 +54,9 @@ resumes it and skips tables, columns and keys that already exist.
 | `accepted` added to order status enums | Full lifecycle |
 
 The `payments` table stays unused: there is no payment integration.
+
+## Phase 5 (`007_cart_budget.sql`)
+| Change | Purpose |
+|---|---|
+| `carts.request_budget` | Spending limit for the current order; NULL means none stated |
+
