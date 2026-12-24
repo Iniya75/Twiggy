@@ -1,0 +1,22 @@
+{
+  "validation_status": "PASS",
+  "restaurants": 120,
+  "dishes": 3000,
+  "restaurants_with_25_dishes": 120,
+  "cities": [
+    "Bengaluru",
+    "Chennai",
+    "Delhi",
+    "Hyderabad",
+    "Mumbai",
+    "Pune"
+  ],
+  "duplicate_ids": {
+    "restaurants": [],
+    "dishes": []
+  },
+  "invalid_records": [],
+  "missing_fields": [],
+  "restaurant_dish_count_issues": [],
+  "errors": []
+}

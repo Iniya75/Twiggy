@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/AddressModal.tsx","./src/components/OrderTracking.tsx","./src/data/foodImageMap.ts","./src/data/restaurantImageMap.ts"],"errors":true,"version":"6.0.3"}

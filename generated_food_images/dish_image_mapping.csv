@@ -1,0 +1,47 @@
+dish_id,dish_name,restaurant_id,image_path,source
+D0001,Mysore Masala Dosa,R001,public/images/foods/28_mysore_masala_dosa.jpg,existing_base
+D0002,Chettinad Chicken,R001,public/images/foods/04_chettinad_chicken.jpg,existing_base
+D0003,Rava Upma,R001,public/images/foods/38_rava_upma.jpg,existing_base
+D0005,Idli Sambar,R001,public/images/foods/19_idli_sambar.jpg,existing_base
+D0006,Medu Vada,R001,public/images/foods/25_medu_vada.jpg,existing_base
+D0008,Masala Dosa (Regular),R001,public/images/foods/24_masala_dosa.jpg,existing_base
+D0010,Lemon Rice (Regular),R001,public/images/foods/23_lemon_rice.jpg,existing_base
+D0051,Veg Manchurian,R003,public/images/foods/45_veg_manchurian.jpg,existing_base
+D0052,Kung Pao Chicken,R003,public/images/foods/22_kung_pao_chicken.jpg,existing_base
+D0053,Chilli Paneer,R003,public/images/foods/06_chilli_paneer.jpg,existing_base
+D0055,Schezwan Fried Rice,R003,public/images/foods/40_schezwan_fried_rice.jpg,existing_base
+D0056,Egg Fried Rice,R003,public/images/foods/13_egg_fried_rice.jpg,existing_base
+D0057,Veg Hakka Noodles (Combo),R003,public/images/foods/44_veg_hakka_noodles.jpg,existing_base
+D0076,Paneer Biryani,R004,public/images/foods/29_paneer_biryani.jpg,existing_base
+D0077,Egg Biryani,R004,public/images/foods/12_egg_biryani.jpg,existing_base
+D0080,Veg Dum Biryani,R004,public/images/foods/43_veg_dum_biryani.jpg,existing_base
+D0082,Mutton Biryani (Large),R004,public/images/foods/27_mutton_biryani.jpg,existing_base
+D0083,Hyderabadi Chicken Biryani (Combo),R004,public/images/foods/18_hyderabadi_chicken_biryani.jpg,existing_base
+D0101,Pav Bhaji,R005,public/images/foods/33_pav_bhaji.jpg,existing_base
+D0102,Vada Pav,R005,public/images/foods/42_vada_pav.jpg,existing_base
+D0103,Pani Puri,R005,public/images/foods/32_pani_puri.jpg,existing_base
+D0105,Dabeli,R005,public/images/foods/10_dabeli.jpg,existing_base
+D0106,Bhel Puri,R005,public/images/foods/02_bhel_puri.jpg,existing_base
+D0114,Chicken Kathi Roll (Large),R005,public/images/foods/05_chicken_kathi_roll.jpg,existing_base
+D0126,Sprouts Chaat,R006,public/images/foods/41_sprouts_chaat.jpg,existing_base
+D0127,Paneer Tikka Salad,R006,public/images/foods/31_paneer_tikka_salad.jpg,existing_base
+D0128,Millet Khichdi,R006,public/images/foods/26_millet_khichdi.jpg,existing_base
+D0135,Grilled Chicken Bowl (Combo),R006,public/images/foods/16_grilled_chicken_bowl.jpg,existing_base
+D0137,Quinoa Salad (Regular),R006,public/images/foods/36_quinoa_salad.jpg,existing_base
+D0151,Rasmalai,R007,public/images/foods/37_rasmalai.jpg,existing_base
+D0153,Fruit Custard,R007,public/images/foods/15_fruit_custard.jpg,existing_base
+D0156,Peanut Chikki (Regular),R007,public/images/foods/34_peanut_chikki.jpg,existing_base
+D0157,Gulab Jamun (Regular),R007,public/images/foods/17_gulab_jamun.jpg,existing_base
+D0159,Chocolate Brownie (Regular),R007,public/images/foods/07_chocolate_brownie.jpg,existing_base
+D0201,Jeera Rice,R009,public/images/foods/20_jeera_rice.jpg,existing_base
+D0202,Chole Bhature,R009,public/images/foods/08_chole_bhature.jpg,existing_base
+D0203,Dal Makhani,R009,public/images/foods/11_dal_makhani.jpg,existing_base
+D0204,Aloo Paratha,R009,public/images/foods/01_aloo_paratha.jpg,existing_base
+D0207,Rogan Josh,R009,public/images/foods/39_rogan_josh.jpg,existing_base
+D0209,Butter Chicken (Special),R009,public/images/foods/03_butter_chicken.jpg,existing_base
+D0210,Paneer Butter Masala (Combo),R009,public/images/foods/30_paneer_butter_masala.jpg,existing_base
+D0215,Kadai Paneer (Combo),R009,public/images/foods/21_kadai_paneer.jpg,existing_base
+D0351,Veg Thali (Coastal),R015,public/images/foods/46_veg_thali_coastal.jpg,existing_base
+D0352,Fish Fry,R015,public/images/foods/14_fish_fry.jpg,existing_base
+D0353,Crab Masala,R015,public/images/foods/09_crab_masala.jpg,existing_base
+D0357,Prawn Curry (Regular),R015,public/images/foods/35_prawn_curry.jpg,existing_base

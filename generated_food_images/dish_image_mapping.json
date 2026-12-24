@@ -1,0 +1,324 @@
+[
+  {
+    "dish_id": "D0001",
+    "dish_name": "Mysore Masala Dosa",
+    "restaurant_id": "R001",
+    "image_path": "public/images/foods/28_mysore_masala_dosa.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0002",
+    "dish_name": "Chettinad Chicken",
+    "restaurant_id": "R001",
+    "image_path": "public/images/foods/04_chettinad_chicken.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0003",
+    "dish_name": "Rava Upma",
+    "restaurant_id": "R001",
+    "image_path": "public/images/foods/38_rava_upma.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0005",
+    "dish_name": "Idli Sambar",
+    "restaurant_id": "R001",
+    "image_path": "public/images/foods/19_idli_sambar.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0006",
+    "dish_name": "Medu Vada",
+    "restaurant_id": "R001",
+    "image_path": "public/images/foods/25_medu_vada.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0008",
+    "dish_name": "Masala Dosa (Regular)",
+    "restaurant_id": "R001",
+    "image_path": "public/images/foods/24_masala_dosa.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0010",
+    "dish_name": "Lemon Rice (Regular)",
+    "restaurant_id": "R001",
+    "image_path": "public/images/foods/23_lemon_rice.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0051",
+    "dish_name": "Veg Manchurian",
+    "restaurant_id": "R003",
+    "image_path": "public/images/foods/45_veg_manchurian.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0052",
+    "dish_name": "Kung Pao Chicken",
+    "restaurant_id": "R003",
+    "image_path": "public/images/foods/22_kung_pao_chicken.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0053",
+    "dish_name": "Chilli Paneer",
+    "restaurant_id": "R003",
+    "image_path": "public/images/foods/06_chilli_paneer.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0055",
+    "dish_name": "Schezwan Fried Rice",
+    "restaurant_id": "R003",
+    "image_path": "public/images/foods/40_schezwan_fried_rice.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0056",
+    "dish_name": "Egg Fried Rice",
+    "restaurant_id": "R003",
+    "image_path": "public/images/foods/13_egg_fried_rice.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0057",
+    "dish_name": "Veg Hakka Noodles (Combo)",
+    "restaurant_id": "R003",
+    "image_path": "public/images/foods/44_veg_hakka_noodles.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0076",
+    "dish_name": "Paneer Biryani",
+    "restaurant_id": "R004",
+    "image_path": "public/images/foods/29_paneer_biryani.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0077",
+    "dish_name": "Egg Biryani",
+    "restaurant_id": "R004",
+    "image_path": "public/images/foods/12_egg_biryani.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0080",
+    "dish_name": "Veg Dum Biryani",
+    "restaurant_id": "R004",
+    "image_path": "public/images/foods/43_veg_dum_biryani.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0082",
+    "dish_name": "Mutton Biryani (Large)",
+    "restaurant_id": "R004",
+    "image_path": "public/images/foods/27_mutton_biryani.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0083",
+    "dish_name": "Hyderabadi Chicken Biryani (Combo)",
+    "restaurant_id": "R004",
+    "image_path": "public/images/foods/18_hyderabadi_chicken_biryani.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0101",
+    "dish_name": "Pav Bhaji",
+    "restaurant_id": "R005",
+    "image_path": "public/images/foods/33_pav_bhaji.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0102",
+    "dish_name": "Vada Pav",
+    "restaurant_id": "R005",
+    "image_path": "public/images/foods/42_vada_pav.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0103",
+    "dish_name": "Pani Puri",
+    "restaurant_id": "R005",
+    "image_path": "public/images/foods/32_pani_puri.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0105",
+    "dish_name": "Dabeli",
+    "restaurant_id": "R005",
+    "image_path": "public/images/foods/10_dabeli.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0106",
+    "dish_name": "Bhel Puri",
+    "restaurant_id": "R005",
+    "image_path": "public/images/foods/02_bhel_puri.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0114",
+    "dish_name": "Chicken Kathi Roll (Large)",
+    "restaurant_id": "R005",
+    "image_path": "public/images/foods/05_chicken_kathi_roll.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0126",
+    "dish_name": "Sprouts Chaat",
+    "restaurant_id": "R006",
+    "image_path": "public/images/foods/41_sprouts_chaat.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0127",
+    "dish_name": "Paneer Tikka Salad",
+    "restaurant_id": "R006",
+    "image_path": "public/images/foods/31_paneer_tikka_salad.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0128",
+    "dish_name": "Millet Khichdi",
+    "restaurant_id": "R006",
+    "image_path": "public/images/foods/26_millet_khichdi.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0135",
+    "dish_name": "Grilled Chicken Bowl (Combo)",
+    "restaurant_id": "R006",
+    "image_path": "public/images/foods/16_grilled_chicken_bowl.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0137",
+    "dish_name": "Quinoa Salad (Regular)",
+    "restaurant_id": "R006",
+    "image_path": "public/images/foods/36_quinoa_salad.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0151",
+    "dish_name": "Rasmalai",
+    "restaurant_id": "R007",
+    "image_path": "public/images/foods/37_rasmalai.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0153",
+    "dish_name": "Fruit Custard",
+    "restaurant_id": "R007",
+    "image_path": "public/images/foods/15_fruit_custard.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0156",
+    "dish_name": "Peanut Chikki (Regular)",
+    "restaurant_id": "R007",
+    "image_path": "public/images/foods/34_peanut_chikki.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0157",
+    "dish_name": "Gulab Jamun (Regular)",
+    "restaurant_id": "R007",
+    "image_path": "public/images/foods/17_gulab_jamun.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0159",
+    "dish_name": "Chocolate Brownie (Regular)",
+    "restaurant_id": "R007",
+    "image_path": "public/images/foods/07_chocolate_brownie.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0201",
+    "dish_name": "Jeera Rice",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/20_jeera_rice.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0202",
+    "dish_name": "Chole Bhature",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/08_chole_bhature.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0203",
+    "dish_name": "Dal Makhani",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/11_dal_makhani.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0204",
+    "dish_name": "Aloo Paratha",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/01_aloo_paratha.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0207",
+    "dish_name": "Rogan Josh",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/39_rogan_josh.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0209",
+    "dish_name": "Butter Chicken (Special)",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/03_butter_chicken.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0210",
+    "dish_name": "Paneer Butter Masala (Combo)",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/30_paneer_butter_masala.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0215",
+    "dish_name": "Kadai Paneer (Combo)",
+    "restaurant_id": "R009",
+    "image_path": "public/images/foods/21_kadai_paneer.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0351",
+    "dish_name": "Veg Thali (Coastal)",
+    "restaurant_id": "R015",
+    "image_path": "public/images/foods/46_veg_thali_coastal.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0352",
+    "dish_name": "Fish Fry",
+    "restaurant_id": "R015",
+    "image_path": "public/images/foods/14_fish_fry.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0353",
+    "dish_name": "Crab Masala",
+    "restaurant_id": "R015",
+    "image_path": "public/images/foods/09_crab_masala.jpg",
+    "source": "existing_base"
+  },
+  {
+    "dish_id": "D0357",
+    "dish_name": "Prawn Curry (Regular)",
+    "restaurant_id": "R015",
+    "image_path": "public/images/foods/35_prawn_curry.jpg",
+    "source": "existing_base"
+  }
+]

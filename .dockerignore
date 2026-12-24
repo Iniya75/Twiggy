@@ -1,0 +1,9 @@
+.env
+.git
+node_modules
+dist
+*.zip
+*.db
+__pycache__
+.pytest_cache
+evaluation-report.json

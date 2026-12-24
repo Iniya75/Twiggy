@@ -1,0 +1,121 @@
+restaurant_id,restaurant_name,city,cuisine,image
+R001,Chaat Hub 1,Bengaluru,South Indian,R001.jpg
+R002,Dosa Express 2,Mumbai,South Indian,R002.jpg
+R003,Royal Point 3,Delhi,Chinese,R003.jpg
+R004,Royal Corner 4,Hyderabad,Biryani,R004.jpg
+R005,Tadka Junction 5,Pune,Street Food,R005.jpg
+R006,Sweet House 6,Chennai,Healthy,R006.jpg
+R007,Dosa Junction 7,Bengaluru,Desserts,R007.jpg
+R008,Dosa Cafe 8,Mumbai,Street Food,R008.jpg
+R009,Dragon Express 9,Delhi,North Indian,R009.jpg
+R010,Tiffin Hub 10,Hyderabad,South Indian,R010.jpg
+R011,Desi Darbar 11,Pune,Chinese,R011.jpg
+R012,Desi House 12,Chennai,Biryani,R012.jpg
+R013,Spice Junction 13,Bengaluru,Street Food,R013.jpg
+R014,Urban Kitchen 14,Mumbai,Healthy,R014.jpg
+R015,Spice Kitchen 15,Delhi,Seafood,R015.jpg
+R016,Spice Kitchen 16,Hyderabad,Seafood,R016.jpg
+R017,Masala Kitchen 17,Pune,North Indian,R017.jpg
+R018,Masala Junction 18,Chennai,South Indian,R018.jpg
+R019,Royal Co 19,Bengaluru,Chinese,R019.jpg
+R020,Green House 20,Mumbai,Biryani,R020.jpg
+R021,Dosa Cafe 21,Delhi,Street Food,R021.jpg
+R022,Tiffin Express 22,Hyderabad,Seafood,R022.jpg
+R023,Chaat Point 23,Pune,Desserts,R023.jpg
+R024,Urban Darbar 24,Chennai,Seafood,R024.jpg
+R025,Dosa Co 25,Bengaluru,North Indian,R025.jpg
+R026,Urban Co 26,Mumbai,South Indian,R026.jpg
+R027,Sweet House 27,Delhi,Chinese,R027.jpg
+R028,Urban Express 28,Hyderabad,Biryani,R028.jpg
+R029,Tadka Junction 29,Pune,South Indian,R029.jpg
+R030,Green Express 30,Chennai,Healthy,R030.jpg
+R031,Biryani Express 31,Bengaluru,Desserts,R031.jpg
+R032,Dosa Point 32,Mumbai,Seafood,R032.jpg
+R033,Tadka Express 33,Delhi,North Indian,R033.jpg
+R034,Chaat Darbar 34,Hyderabad,South Indian,R034.jpg
+R035,Dosa Point 35,Pune,Chinese,R035.jpg
+R036,Sweet Kitchen 36,Chennai,Biryani,R036.jpg
+R037,Urban Co 37,Bengaluru,Street Food,R037.jpg
+R038,Dosa Point 38,Mumbai,Healthy,R038.jpg
+R039,Sweet Kitchen 39,Delhi,Desserts,R039.jpg
+R040,Sweet Express 40,Hyderabad,Seafood,R040.jpg
+R041,Dosa House 41,Pune,North Indian,R041.jpg
+R042,Biryani Co 42,Chennai,South Indian,R042.jpg
+R043,Grill Co 43,Bengaluru,North Indian,R043.jpg
+R044,Chaat Corner 44,Mumbai,Biryani,R044.jpg
+R045,Chaat Corner 45,Delhi,Street Food,R045.jpg
+R046,Royal Kitchen 46,Hyderabad,Healthy,R046.jpg
+R047,Coastal Point 47,Pune,Desserts,R047.jpg
+R048,Chaat House 48,Chennai,Seafood,R048.jpg
+R049,Chaat House 49,Bengaluru,North Indian,R049.jpg
+R050,Spice Point 50,Mumbai,Street Food,R050.jpg
+R051,Dosa Junction 51,Delhi,Chinese,R051.jpg
+R052,Urban Junction 52,Hyderabad,Biryani,R052.jpg
+R053,Dosa Cafe 53,Pune,Street Food,R053.jpg
+R054,Tiffin Corner 54,Chennai,Healthy,R054.jpg
+R055,Desi Cafe 55,Bengaluru,Desserts,R055.jpg
+R056,Tadka Cafe 56,Mumbai,Seafood,R056.jpg
+R057,Tadka Co 57,Delhi,Healthy,R057.jpg
+R058,Dosa Darbar 58,Hyderabad,South Indian,R058.jpg
+R059,Grill Cafe 59,Pune,Chinese,R059.jpg
+R060,Masala House 60,Chennai,Biryani,R060.jpg
+R061,Royal Darbar 61,Bengaluru,Street Food,R061.jpg
+R062,Dragon Point 62,Mumbai,Healthy,R062.jpg
+R063,Tiffin Darbar 63,Delhi,Desserts,R063.jpg
+R064,Spice House 64,Hyderabad,South Indian,R064.jpg
+R065,Desi Darbar 65,Pune,North Indian,R065.jpg
+R066,Dragon Hub 66,Chennai,South Indian,R066.jpg
+R067,Dragon Hub 67,Bengaluru,Chinese,R067.jpg
+R068,Masala Cafe 68,Mumbai,Biryani,R068.jpg
+R069,Dragon Kitchen 69,Delhi,Street Food,R069.jpg
+R070,Biryani Hub 70,Hyderabad,Healthy,R070.jpg
+R071,Tiffin Cafe 71,Pune,South Indian,R071.jpg
+R072,Biryani Cafe 72,Chennai,Seafood,R072.jpg
+R073,Tadka Cafe 73,Bengaluru,North Indian,R073.jpg
+R074,Desi Kitchen 74,Mumbai,South Indian,R074.jpg
+R075,Coastal Corner 75,Delhi,Chinese,R075.jpg
+R076,Tiffin Express 76,Hyderabad,Biryani,R076.jpg
+R077,Green Cafe 77,Pune,Street Food,R077.jpg
+R078,Tadka Junction 78,Chennai,North Indian,R078.jpg
+R079,Spice Kitchen 79,Bengaluru,Desserts,R079.jpg
+R080,Sweet Point 80,Mumbai,Seafood,R080.jpg
+R081,Sweet Kitchen 81,Delhi,North Indian,R081.jpg
+R082,Green Hub 82,Hyderabad,South Indian,R082.jpg
+R083,Dragon Point 83,Pune,Chinese,R083.jpg
+R084,Tadka Point 84,Chennai,Biryani,R084.jpg
+R085,Sweet Corner 85,Bengaluru,South Indian,R085.jpg
+R086,Tadka Co 86,Mumbai,Healthy,R086.jpg
+R087,Dosa Co 87,Delhi,Desserts,R087.jpg
+R088,Masala Express 88,Hyderabad,Seafood,R088.jpg
+R089,Spice Express 89,Pune,North Indian,R089.jpg
+R090,Tiffin Junction 90,Chennai,South Indian,R090.jpg
+R091,Sweet Junction 91,Bengaluru,Chinese,R091.jpg
+R092,Chaat Darbar 92,Mumbai,Chinese,R092.jpg
+R093,Biryani Express 93,Delhi,Street Food,R093.jpg
+R094,Spice House 94,Hyderabad,Healthy,R094.jpg
+R095,Urban Express 95,Pune,Desserts,R095.jpg
+R096,Biryani Hub 96,Chennai,Seafood,R096.jpg
+R097,Dosa Junction 97,Bengaluru,North Indian,R097.jpg
+R098,Dosa Junction 98,Mumbai,South Indian,R098.jpg
+R099,Coastal Co 99,Delhi,Seafood,R099.jpg
+R100,Masala Point 100,Hyderabad,Biryani,R100.jpg
+R101,Dosa Darbar 101,Pune,Street Food,R101.jpg
+R102,Coastal Express 102,Chennai,Healthy,R102.jpg
+R103,Green Cafe 103,Bengaluru,Desserts,R103.jpg
+R104,Chaat Express 104,Mumbai,Seafood,R104.jpg
+R105,Spice Junction 105,Delhi,North Indian,R105.jpg
+R106,Tadka House 106,Hyderabad,Healthy,R106.jpg
+R107,Masala Express 107,Pune,Chinese,R107.jpg
+R108,Grill Darbar 108,Chennai,Biryani,R108.jpg
+R109,Urban Junction 109,Bengaluru,Street Food,R109.jpg
+R110,Urban Darbar 110,Mumbai,Healthy,R110.jpg
+R111,Sweet Co 111,Delhi,Desserts,R111.jpg
+R112,Coastal Corner 112,Hyderabad,Seafood,R112.jpg
+R113,Coastal Kitchen 113,Pune,North Indian,R113.jpg
+R114,Coastal Point 114,Chennai,South Indian,R114.jpg
+R115,Urban Point 115,Bengaluru,Chinese,R115.jpg
+R116,Tiffin Co 116,Mumbai,Biryani,R116.jpg
+R117,Dragon Corner 117,Delhi,Street Food,R117.jpg
+R118,Biryani Corner 118,Hyderabad,Healthy,R118.jpg
+R119,Urban Kitchen 119,Pune,Desserts,R119.jpg
+R120,Urban Point 120,Chennai,Chinese,R120.jpg

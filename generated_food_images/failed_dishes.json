@@ -1,0 +1,27 @@
+[
+  {
+    "dish_id": "D0004",
+    "dish_name": "Rava Upma",
+    "error": "AuthenticationError: Error code: 401 - [{'error': {'code': 401, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'method': 'google.learning.gemini.api.interactions.v1.InteractionsService.CreateInteractionHttp', 'service': 'generativelanguage.googleapis.com'}}]}}]"
+  },
+  {
+    "dish_id": "D0007",
+    "dish_name": "Medu Vada",
+    "error": "AuthenticationError: Error code: 401 - [{'error': {'code': 401, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'method': 'google.learning.gemini.api.interactions.v1.InteractionsService.CreateInteractionHttp', 'service': 'generativelanguage.googleapis.com'}}]}}]"
+  },
+  {
+    "dish_id": "D0009",
+    "dish_name": "Rava Upma (Regular)",
+    "error": "AuthenticationError: Error code: 401 - [{'error': {'code': 401, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'service': 'generativelanguage.googleapis.com', 'method': 'google.learning.gemini.api.interactions.v1.InteractionsService.CreateInteractionHttp'}}]}}]"
+  },
+  {
+    "dish_id": "D0011",
+    "dish_name": "Idli Sambar (Combo)",
+    "error": "AuthenticationError: Error code: 401 - [{'error': {'code': 401, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'service': 'generativelanguage.googleapis.com', 'method': 'google.learning.gemini.api.interactions.v1.InteractionsService.CreateInteractionHttp'}}]}}]"
+  },
+  {
+    "dish_id": "D0012",
+    "dish_name": "Mysore Masala Dosa (Special)",
+    "error": "AuthenticationError: Error code: 401 - [{'error': {'code': 401, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_TYPE_UNSUPPORTED', 'metadata': {'method': 'google.learning.gemini.api.interactions.v1.InteractionsService.CreateInteractionHttp', 'service': 'generativelanguage.googleapis.com'}}]}}]"
+  }
+]
