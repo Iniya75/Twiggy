@@ -31,8 +31,35 @@ class DatabaseConnection:
     """Small parameterized-SQL adapter; MySQL is primary and SQLite supports offline development."""
     def __init__(self):
         self.mysql=bool(os.getenv('MYSQL_HOST'))
+        
         if self.mysql:
-            self.raw=pymysql.connect(host=os.getenv('MYSQL_HOST'),port=int(os.getenv('MYSQL_PORT','3306')),user=os.getenv('MYSQL_USER','twiggy'),password=os.getenv('MYSQL_PASSWORD',''),database=os.getenv('MYSQL_DATABASE','twiggy_genie'),charset='utf8mb4',cursorclass=DictCursor,autocommit=False,connect_timeout=8,read_timeout=30,write_timeout=30)
+            connection_options = {
+                "host": os.getenv("MYSQL_HOST"),
+                "port": int(os.getenv("MYSQL_PORT", "3306")),
+                "user": os.getenv("MYSQL_USER", "twiggy"),
+                "password": os.getenv("MYSQL_PASSWORD", ""),
+                "database": os.getenv("MYSQL_DATABASE", "twiggy_genie"),
+                "charset": "utf8mb4",
+                "cursorclass": DictCursor,
+                "autocommit": False,
+                "connect_timeout": 8,
+                "read_timeout": 30,
+                "write_timeout": 30,
+            }
+    
+            ssl_ca = os.getenv("MYSQL_SSL_CA")
+    
+            if ssl_ca:
+                ca_path = Path(ssl_ca)
+                if not ca_path.is_absolute():
+                    ca_path = ROOT / ca_path
+    
+                connection_options["ssl"] = {"ca": str(ca_path)}
+                connection_options["ssl_verify_cert"] = True
+                connection_options["ssl_verify_identity"] = True
+    
+            self.raw = pymysql.connect(**connection_options)
+
         else:
             self.raw=sqlite3.connect(DB,timeout=20);self.raw.row_factory=sqlite3.Row;self.raw.execute('PRAGMA foreign_keys=ON')
     def _sql(self,sql):
