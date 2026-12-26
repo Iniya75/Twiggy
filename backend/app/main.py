@@ -66,10 +66,26 @@ class DatabaseConnection:
         if not self.mysql:return sql
         sql=sql.replace('INSERT OR REPLACE INTO','REPLACE INTO').replace('ON CONFLICT(user_id,dish_id) DO UPDATE SET quantity=quantity+excluded.quantity','ON DUPLICATE KEY UPDATE quantity=quantity+VALUES(quantity)').replace('ON CONFLICT(group_id,user_id,dish_id) DO UPDATE SET quantity=quantity+excluded.quantity,updated=excluded.updated','ON DUPLICATE KEY UPDATE quantity=quantity+VALUES(quantity),updated=VALUES(updated)')
         return sql.replace('?','%s')
-    def execute(self,sql,args=()):
+    def execute(self, sql, args=()):
         if self.mysql:
-            cur=self.raw.cursor();cur.execute(self._sql(sql),args);return cur
-        return self.raw.execute(sql,args)
+            # TiDB can revalidate legacy foreign-key metadata even when an
+            # existing table is declared with CREATE TABLE IF NOT EXISTS.
+            # Check first and skip the DDL entirely when the table exists.
+            match = re.match(
+                r"^\s*CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS\s+`?([A-Za-z0-9_]+)`?",
+                sql,
+                re.IGNORECASE,
+            )
+            cur = self.raw.cursor()
+            if match:
+                table_name = match.group(1)
+                cur.execute("SHOW TABLES LIKE %s", (table_name,))
+                if cur.fetchone():
+                    return cur
+                cur = self.raw.cursor()
+            cur.execute(self._sql(sql), args)
+            return cur
+        return self.raw.execute(sql, args)
     def executemany(self,sql,args):
         if self.mysql:
             cur=self.raw.cursor();cur.executemany(self._sql(sql),args);return cur
@@ -77,20 +93,17 @@ class DatabaseConnection:
     def executescript(self, sql):
         if self.mysql:
             cur = self.raw.cursor()
-
             for statement in sql.split(';'):
                 if statement.strip():
                     try:
-                        cur.execute(statement)
+                        cur = self.execute(statement)
                     except Exception:
                         logger.exception(
                             "MySQL schema statement failed:\n%s",
-                            statement
+                            statement,
                         )
                         raise
-
             return cur
-
         return self.raw.executescript(sql)
     def __enter__(self):return self
     def __exit__(self,kind,error,tb):
