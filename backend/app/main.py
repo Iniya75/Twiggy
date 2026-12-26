@@ -289,9 +289,7 @@ def init_db():
                         state JSON,
                         created VARCHAR(40),
                         updated VARCHAR(40),
-                        INDEX idx_agent_conv_user(user_id,updated),
-                        CONSTRAINT fk_agent_conv_user
-                            FOREIGN KEY(user_id) REFERENCES users(id)
+                        INDEX idx_agent_conv_user(user_id,updated)
                     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
                 ''')
 
