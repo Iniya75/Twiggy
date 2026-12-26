@@ -74,12 +74,23 @@ class DatabaseConnection:
         if self.mysql:
             cur=self.raw.cursor();cur.executemany(self._sql(sql),args);return cur
         return self.raw.executemany(sql,args)
-    def executescript(self,sql):
+    def executescript(self, sql):
         if self.mysql:
-            cur=self.raw.cursor()
+            cur = self.raw.cursor()
+
             for statement in sql.split(';'):
-                if statement.strip():cur.execute(statement)
+                if statement.strip():
+                    try:
+                        cur.execute(statement)
+                    except Exception:
+                        logger.exception(
+                            "MySQL schema statement failed:\n%s",
+                            statement
+                        )
+                        raise
+
             return cur
+
         return self.raw.executescript(sql)
     def __enter__(self):return self
     def __exit__(self,kind,error,tb):
