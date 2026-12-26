@@ -1,0 +1,1560 @@
+{
+  "official_dataset": {
+    "restaurants": 120,
+    "dishes": 3000
+  },
+  "cities": {
+    "bengaluru": {
+      "official_city": "Bengaluru",
+      "source_archive": "bangaloredisheswith name.zip",
+      "archive_image_entries": 24,
+      "images_extracted": 24,
+      "mapped_dish_ids": [
+        {
+          "dish_id": "D0011",
+          "csv_dish_name": "Idli Sambar Combo",
+          "official_dish_name": "Idli Sambar (Combo)",
+          "image_filename": "D0011_Idli_Sambar_Combo.png",
+          "image_path": "/images/dishes/bengaluru/D0011_Idli_Sambar_Combo.png",
+          "sha256": "51e09de0e25b0ed710b2267b6e5e295cb1305893d2c74b1095777b62483c4aeb",
+          "image_size_bytes": 2011671,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D0769",
+          "csv_dish_name": "Rasmalai Large",
+          "official_dish_name": "Rasmalai (Large)",
+          "image_filename": "D0769_Rasmalai_Large.png",
+          "image_path": "/images/dishes/bengaluru/D0769_Rasmalai_Large.png",
+          "sha256": "10d9b9730795237647866faf3a76fd11d0cd3455a8975ebeee902dc0bbb7f805",
+          "image_size_bytes": 2215281,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D2106",
+          "csv_dish_name": "Medu Vada",
+          "official_dish_name": "Medu Vada",
+          "image_filename": "D2106_Medu_Vada.png",
+          "image_path": "/images/dishes/bengaluru/D2106_Medu_Vada.png",
+          "sha256": "a495881285f75acc00deb9e2dd4d9adb8ea1d7018b437bd35215744c1f4817f4",
+          "image_size_bytes": 2193939,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2718",
+          "csv_dish_name": "Dabeli Large",
+          "official_dish_name": "Dabeli (Large)",
+          "image_filename": "D2718_Dabeli_Large.png",
+          "image_path": "/images/dishes/bengaluru/D2718_Dabeli_Large.png",
+          "sha256": "746e0951520f084e576bf791cec51d65e429e1ac870545d30bcd181ea4942e17",
+          "image_size_bytes": 2243018,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D1216",
+          "csv_dish_name": "Kadai Paneer Combo",
+          "official_dish_name": "Kadai Paneer (Combo)",
+          "image_filename": "D1216_Kadai_Paneer_Combo.png",
+          "image_path": "/images/dishes/bengaluru/D1216_Kadai_Paneer_Combo.png",
+          "sha256": "f7ff44f20e969db73cfaa6d56e641e1b322c5b73cd7639036ef2f31eed454a58",
+          "image_size_bytes": 2343750,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D1354",
+          "csv_dish_name": "Fruit Custard",
+          "official_dish_name": "Fruit Custard",
+          "image_filename": "D1354_Fruit_Custard.png",
+          "image_path": "/images/dishes/bengaluru/D1354_Fruit_Custard.png",
+          "sha256": "4c005b19c4e9381526f453a29c86ca4fc2057ba6461c7ef2c77eca95e307f799",
+          "image_size_bytes": 1980805,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1367",
+          "csv_dish_name": "Peanut Chikki Regular",
+          "official_dish_name": "Peanut Chikki (Regular)",
+          "image_filename": "D1367_Peanut_Chikki_Regular.png",
+          "image_path": "/images/dishes/bengaluru/D1367_Peanut_Chikki_Regular.png",
+          "sha256": "2ccd7b13c8a2f6a923548a9aed0db02b1fdc024d9bd0c7e2a74dbae761d5ab28",
+          "image_size_bytes": 2307988,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D1511",
+          "csv_dish_name": "Pav Bhaji Large",
+          "official_dish_name": "Pav Bhaji (Large)",
+          "image_filename": "D1511_Pav_Bhaji_Large.png",
+          "image_path": "/images/dishes/bengaluru/D1511_Pav_Bhaji_Large.png",
+          "sha256": "427efe22b7aa2cfef8177062116b768a4be1afee7f67e656e7693cc54bfe1a8f",
+          "image_size_bytes": 2272717,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D1656",
+          "csv_dish_name": "Chilli Paneer",
+          "official_dish_name": "Chilli Paneer",
+          "image_filename": "D1656_Chilli_Paneer.png",
+          "image_path": "/images/dishes/bengaluru/D1656_Chilli_Paneer.png",
+          "sha256": "ffceec45a02c7bdc4892d32f1066555c690d3be8901e434a289e313bc625f9f3",
+          "image_size_bytes": 2146436,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1054",
+          "csv_dish_name": "Dal Makhani",
+          "official_dish_name": "Dal Makhani",
+          "image_filename": "D1054_Dal_Makhani.png",
+          "image_path": "/images/dishes/bengaluru/D1054_Dal_Makhani.png",
+          "sha256": "ee6e385f6e200eec93aa56b6dd0282ac9ac1f331cc3685a41b1e506ff8d50472",
+          "image_size_bytes": 2225655,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1060",
+          "csv_dish_name": "Chole Bhature Combo",
+          "official_dish_name": "Chole Bhature (Combo)",
+          "image_filename": "D1060_Chole_Bhature_Combo.png",
+          "image_path": "/images/dishes/bengaluru/D1060_Chole_Bhature_Combo.png",
+          "sha256": "673fa4cf2e2ada6cb5681e8cc641a1037cf06a836a36e86e12148ebf9157c85e",
+          "image_size_bytes": 2165649,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D1066",
+          "csv_dish_name": "Chole Bhature Combo",
+          "official_dish_name": "Chole Bhature (Combo)",
+          "image_filename": "D1066_Chole_Bhature_Combo.png",
+          "image_path": "/images/dishes/bengaluru/D1066_Chole_Bhature_Combo.png",
+          "sha256": "bd8061134f4e1d757695b99a97ac6f31a5e8841d6689636d989ccaef9634f697",
+          "image_size_bytes": 2309108,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D2556",
+          "csv_dish_name": "Rasmalai Large",
+          "official_dish_name": "Rasmalai (Large)",
+          "image_filename": "D2556_Rasmalai_Large.png",
+          "image_path": "/images/dishes/bengaluru/D2556_Rasmalai_Large.png",
+          "sha256": "ef19e0d3002333491f252114fa6bf97d8a050f091ad9a09ed6e1c33aa9cfc45b",
+          "image_size_bytes": 2063639,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D0007",
+          "csv_dish_name": "Medu Vada",
+          "official_dish_name": "Medu Vada",
+          "image_filename": "D0007_Medu_Vada.png",
+          "image_path": "/images/dishes/bengaluru/D0007_Medu_Vada.png",
+          "sha256": "0b3ebce394f4b806d15e0138bf111b0c16009e8ca952e30c8cf571a9c51a49a9",
+          "image_size_bytes": 2019161,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0018",
+          "csv_dish_name": "Masala Dosa Combo",
+          "official_dish_name": "Masala Dosa (Combo)",
+          "image_filename": "D0018_Masala_Dosa_Combo.png",
+          "image_path": "/images/dishes/bengaluru/D0018_Masala_Dosa_Combo.png",
+          "sha256": "2f60f228fe427c38130bef7288c6ab4a70189111194a4705297e4dbd30847e72",
+          "image_size_bytes": 2202225,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D0751",
+          "csv_dish_name": "Gulab Jamun",
+          "official_dish_name": "Gulab Jamun",
+          "image_filename": "D0751_Gulab_Jamun.png",
+          "image_path": "/images/dishes/bengaluru/D0751_Gulab_Jamun.png",
+          "sha256": "705deb0bb412f20660f2deeb28083e1cd2b841d19dde9cf8bf54ba1473e3207f",
+          "image_size_bytes": 2000495,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2118",
+          "csv_dish_name": "Masala Dosa Large",
+          "official_dish_name": "Masala Dosa (Large)",
+          "image_filename": "D2118_Masala_Dosa_Large.png",
+          "image_path": "/images/dishes/bengaluru/D2118_Masala_Dosa_Large.png",
+          "sha256": "4f1a8a4dbf6cb86f9fa1e2d9e30448bd43137cc2b5224f39684b87b29ed04ab5",
+          "image_size_bytes": 2132875,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D2716",
+          "csv_dish_name": "Pav Bhaji Special",
+          "official_dish_name": "Pav Bhaji (Special)",
+          "image_filename": "D2716_Pav_Bhaji_Special.png",
+          "image_path": "/images/dishes/bengaluru/D2716_Pav_Bhaji_Special.png",
+          "sha256": "004c7a4a9b0347504708451186c87fde307d47da126a12aeec8d2e79377eb23d",
+          "image_size_bytes": 2286066,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D0918",
+          "csv_dish_name": "Bhel Puri Regular",
+          "official_dish_name": "Bhel Puri (Regular)",
+          "image_filename": "D0918_Bhel_Puri_Regular.png",
+          "image_path": "/images/dishes/bengaluru/D0918_Bhel_Puri_Regular.png",
+          "sha256": "bdbbd1fd31b6cd5fc6ce92930c27262afa0f1bd9567f6a3d7cba13aa52921c82",
+          "image_size_bytes": 2165891,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D0169",
+          "csv_dish_name": "Gulab Jamun Regular",
+          "official_dish_name": "Gulab Jamun (Regular)",
+          "image_filename": "D0169_Gulab_Jamun_Regular.png",
+          "image_path": "/images/dishes/bengaluru/D0169_Gulab_Jamun_Regular.png",
+          "sha256": "c2bb3902aba278540e5d77a769d41f211a3028eb818e89ec19196724cd6edaee",
+          "image_size_bytes": 2169638,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D0609",
+          "csv_dish_name": "Aloo Paratha Combo",
+          "official_dish_name": "Aloo Paratha (Combo)",
+          "image_filename": "D0609_Aloo_Paratha_Combo.png",
+          "image_path": "/images/dishes/bengaluru/D0609_Aloo_Paratha_Combo.png",
+          "sha256": "a55bc5419ca7166936d12ff1efbf9e1e37717c2399aa70a5250c110349e988b6",
+          "image_size_bytes": 2163108,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D0621",
+          "csv_dish_name": "Paneer Butter Masala Regular",
+          "official_dish_name": "Paneer Butter Masala (Regular)",
+          "image_filename": "D0621_Paneer_Butter_Masala_Regular.png",
+          "image_path": "/images/dishes/bengaluru/D0621_Paneer_Butter_Masala_Regular.png",
+          "sha256": "5c39e5a3c1ecb42b8d8fe4fae4ec567fcbe2f840c328f87827ffbf363c49fadf",
+          "image_size_bytes": 2069363,
+          "name_exactly_equal": false
+        },
+        {
+          "dish_id": "D1051",
+          "csv_dish_name": "Jeera Rice",
+          "official_dish_name": "Jeera Rice",
+          "image_filename": "D1051_Jeera_Rice.png",
+          "image_path": "/images/dishes/bengaluru/D1051_Jeera_Rice.png",
+          "sha256": "4f8ec90a94f3e7d39b9a203d1324b58d2bc5db80fcc480aaeb4398f7332d6f40",
+          "image_size_bytes": 1985665,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1065",
+          "csv_dish_name": "Chole Bhature Special",
+          "official_dish_name": "Chole Bhature (Special)",
+          "image_filename": "D1065_Chole_Bhature_Special.png",
+          "image_path": "/images/dishes/bengaluru/D1065_Chole_Bhature_Special.png",
+          "sha256": "fc73699ab2e1aec13c904b2634f86860a3172ec64fb18e3f5ab29331bb585b7a",
+          "image_size_bytes": 2072060,
+          "name_exactly_equal": false
+        }
+      ],
+      "missing_dish_ids": [],
+      "unmatched_csv_entries": [],
+      "unmatched_archive_images": [],
+      "duplicate_file_hashes": [],
+      "invalid_images": [],
+      "archive_crc_error": null,
+      "mapped_count": 24
+    },
+    "hyderabad": {
+      "official_city": "Hyderabad",
+      "source_archive": "hyderabaddisheswith id.zip",
+      "archive_image_entries": 24,
+      "images_extracted": 24,
+      "mapped_dish_ids": [
+        {
+          "dish_id": "D2647",
+          "csv_dish_name": "Sprouts Chaat (Regular)",
+          "official_dish_name": "Sprouts Chaat (Regular)",
+          "image_filename": "D2647.png",
+          "image_path": "/images/dishes/hyderabad/D2647.png",
+          "sha256": "2eb41c0f5c46108b2ad739437c1b8e90dab25e5ce2fa27675fb4f3b5720f69e6",
+          "image_size_bytes": 2213942,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2039",
+          "csv_dish_name": "Lemon Rice (Combo)",
+          "official_dish_name": "Lemon Rice (Combo)",
+          "image_filename": "D2039.png",
+          "image_path": "/images/dishes/hyderabad/D2039.png",
+          "sha256": "154da09566c3bafc893cf65e6d03743140c144e0cacb285e89a6f46252fc93c2",
+          "image_size_bytes": 2216847,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0529",
+          "csv_dish_name": "Veg Thali (Coastal)",
+          "official_dish_name": "Veg Thali (Coastal)",
+          "image_filename": "D0529.png",
+          "image_path": "/images/dishes/hyderabad/D0529.png",
+          "sha256": "1aa7359734c3c3ac06286da17d92bab538ae532caac1fac95384f2c1965f932b",
+          "image_size_bytes": 2002407,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1426",
+          "csv_dish_name": "Rava Upma",
+          "official_dish_name": "Rava Upma",
+          "image_filename": "D1426.png",
+          "image_path": "/images/dishes/hyderabad/D1426.png",
+          "sha256": "f91832e9809ad0f97f5bd164763701d3d451bb727ad900c21ad6cf94c7eed8d2",
+          "image_size_bytes": 2113121,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0240",
+          "csv_dish_name": "Mysore Masala Dosa (Regular)",
+          "official_dish_name": "Mysore Masala Dosa (Regular)",
+          "image_filename": "D0240.png",
+          "image_path": "/images/dishes/hyderabad/D0240.png",
+          "sha256": "133414a5fcde04337212859352f1d183e60c523cd1110b61a1844d36b9c79797",
+          "image_size_bytes": 2072642,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0229",
+          "csv_dish_name": "Lemon Rice",
+          "official_dish_name": "Lemon Rice",
+          "image_filename": "D0229.png",
+          "image_path": "/images/dishes/hyderabad/D0229.png",
+          "sha256": "163d94b9798b04673d6bed19a4a493f7600ccc40b3e582258a974d2ebe2119b6",
+          "image_size_bytes": 2212862,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0238",
+          "csv_dish_name": "Idli Sambar (Combo)",
+          "official_dish_name": "Idli Sambar (Combo)",
+          "image_filename": "D0238.png",
+          "image_path": "/images/dishes/hyderabad/D0238.png",
+          "sha256": "7392853e85a6cf325dcce97170510db583951ff3a8ba1328335c2bdf157cb816",
+          "image_size_bytes": 2019834,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0997",
+          "csv_dish_name": "Veg Thali (Coastal) (Regular)",
+          "official_dish_name": "Veg Thali (Coastal) (Regular)",
+          "image_filename": "D0997.png",
+          "image_path": "/images/dishes/hyderabad/D0997.png",
+          "sha256": "1f6a1bd01a689de76d8931388a7ea0376fcc1cdba856bc4b492015da4be4d0bc",
+          "image_size_bytes": 2210676,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0845",
+          "csv_dish_name": "Lemon Rice (Large)",
+          "official_dish_name": "Lemon Rice (Large)",
+          "image_filename": "D0845.png",
+          "image_path": "/images/dishes/hyderabad/D0845.png",
+          "sha256": "05ca4340b825261837ff35628571b65114a1dffeed6083efb5d5a0cce65de09a",
+          "image_size_bytes": 2253676,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2479",
+          "csv_dish_name": "Paneer Biryani",
+          "official_dish_name": "Paneer Biryani",
+          "image_filename": "D2479.png",
+          "image_path": "/images/dishes/hyderabad/D2479.png",
+          "sha256": "5abd4f5388b2b5b046a06b6cbdd8c3a47c59b2ab95d16c66624596b5db4caab2",
+          "image_size_bytes": 2292125,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2493",
+          "csv_dish_name": "Paneer Biryani (Special)",
+          "official_dish_name": "Paneer Biryani (Special)",
+          "image_filename": "D2493.png",
+          "image_path": "/images/dishes/hyderabad/D2493.png",
+          "sha256": "f7c92a40c6d730b21f3c58213a458e9b3a90c6225bebc4c1db640a3bd67605da",
+          "image_size_bytes": 2214371,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2629",
+          "csv_dish_name": "Quinoa Salad",
+          "official_dish_name": "Quinoa Salad",
+          "image_filename": "D2629.png",
+          "image_path": "/images/dishes/hyderabad/D2629.png",
+          "sha256": "08116a744e975014c932c010f36770814d6895749a530a2bdedc9d6d3df0475f",
+          "image_size_bytes": 2166826,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0538",
+          "csv_dish_name": "Veg Thali (Coastal) (Combo)",
+          "official_dish_name": "Veg Thali (Coastal) (Combo)",
+          "image_filename": "D0538.png",
+          "image_path": "/images/dishes/hyderabad/D0538.png",
+          "sha256": "dccf65cc2aa12928a613e4f56948376aca3d6d10ccfd7193187dde4d9967efa4",
+          "image_size_bytes": 2041349,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2638",
+          "csv_dish_name": "Sprouts Chaat (Regular)",
+          "official_dish_name": "Sprouts Chaat (Regular)",
+          "image_filename": "D2638.png",
+          "image_path": "/images/dishes/hyderabad/D2638.png",
+          "sha256": "6f8460df104dfcd6b37967ad234790e119317adb5aed0bc2a3d6cd3b35108971",
+          "image_size_bytes": 2094351,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0690",
+          "csv_dish_name": "Veg Dum Biryani (Special)",
+          "official_dish_name": "Veg Dum Biryani (Special)",
+          "image_filename": "D0690.png",
+          "image_path": "/images/dishes/hyderabad/D0690.png",
+          "sha256": "29f2221c9d55cb7a04774cd3f8b3140481856eb87247e95a7d2d411292c69740",
+          "image_size_bytes": 2197262,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2498",
+          "csv_dish_name": "Veg Dum Biryani (Large)",
+          "official_dish_name": "Veg Dum Biryani (Large)",
+          "image_filename": "D2498.png",
+          "image_path": "/images/dishes/hyderabad/D2498.png",
+          "sha256": "6e41eb038ff9a20a042174bf0535c397b5e4cff4da19fe3ff04bd674d5b9e923",
+          "image_size_bytes": 2357974,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0239",
+          "csv_dish_name": "Masala Dosa (Large)",
+          "official_dish_name": "Masala Dosa (Large)",
+          "image_filename": "D0239.png",
+          "image_path": "/images/dishes/hyderabad/D0239.png",
+          "sha256": "397a3ef5546d6298d9709e9b8c0cdbf614fd7011402131940746a9e4b1888c15",
+          "image_size_bytes": 2084126,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1130",
+          "csv_dish_name": "Paneer Tikka Salad",
+          "official_dish_name": "Paneer Tikka Salad",
+          "image_filename": "D1130.png",
+          "image_path": "/images/dishes/hyderabad/D1130.png",
+          "sha256": "70512036d5e303b5ac96a251538e348ca85506babdd5aac3cd7167d3e449e910",
+          "image_size_bytes": 2227942,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0241",
+          "csv_dish_name": "Rava Upma (Combo)",
+          "official_dish_name": "Rava Upma (Combo)",
+          "image_filename": "D0241.png",
+          "image_path": "/images/dishes/hyderabad/D0241.png",
+          "sha256": "c96fa870c305f407ac72d63e661689b8e3626f14ea5a7cb3104a544d6b7a573f",
+          "image_size_bytes": 2023593,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1438",
+          "csv_dish_name": "Idli Sambar (Large)",
+          "official_dish_name": "Idli Sambar (Large)",
+          "image_filename": "D1438.png",
+          "image_path": "/images/dishes/hyderabad/D1438.png",
+          "sha256": "db03fc04afe4b6541386277f20e1353b782949dd10a80f042d3438483bb91961",
+          "image_size_bytes": 2090151,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1588",
+          "csv_dish_name": "Masala Dosa (Regular)",
+          "official_dish_name": "Masala Dosa (Regular)",
+          "image_filename": "D1588.png",
+          "image_path": "/images/dishes/hyderabad/D1588.png",
+          "sha256": "4763c5b0aade793c96c7a7bf232dad8388954c4697ebf8856f47d24c56e4f308",
+          "image_size_bytes": 2108465,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2329",
+          "csv_dish_name": "Millet Khichdi",
+          "official_dish_name": "Millet Khichdi",
+          "image_filename": "D2329.png",
+          "image_path": "/images/dishes/hyderabad/D2329.png",
+          "sha256": "0e9f5f4614c3801db759ea141802f361f4282680cab0126544115fbe41a383b7",
+          "image_size_bytes": 2214661,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2497",
+          "csv_dish_name": "Veg Dum Biryani (Combo)",
+          "official_dish_name": "Veg Dum Biryani (Combo)",
+          "image_filename": "D2497.png",
+          "image_path": "/images/dishes/hyderabad/D2497.png",
+          "sha256": "9c92379b6ae12b04a1e5f327d25c95a315c338828fb4139d4d8b63a656b5e741",
+          "image_size_bytes": 2202175,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1435",
+          "csv_dish_name": "Mysore Masala Dosa (Special)",
+          "official_dish_name": "Mysore Masala Dosa (Special)",
+          "image_filename": "D1435.png",
+          "image_path": "/images/dishes/hyderabad/D1435.png",
+          "sha256": "772060cb4eab5416d2b5a00aac867a503e9efcdc1c3f257767a8ad53d0c969b0",
+          "image_size_bytes": 2082614,
+          "name_exactly_equal": true
+        }
+      ],
+      "missing_dish_ids": [],
+      "unmatched_csv_entries": [],
+      "unmatched_archive_images": [],
+      "duplicate_file_hashes": [],
+      "invalid_images": [],
+      "archive_crc_error": null,
+      "mapped_count": 24
+    },
+    "chennai": {
+      "official_city": "Chennai",
+      "source_archive": "chennai_dishes_with_ids_and_names.zip",
+      "archive_image_entries": 23,
+      "images_extracted": 23,
+      "mapped_dish_ids": [
+        {
+          "dish_id": "D1345",
+          "csv_dish_name": "Paneer Tikka Salad (Special)",
+          "official_dish_name": "Paneer Tikka Salad (Special)",
+          "image_filename": "D1345_Paneer_Tikka_Salad_Special.png",
+          "image_path": "/images/dishes/chennai/D1345_Paneer_Tikka_Salad_Special.png",
+          "sha256": "9660e68c14252f7b4b13591e371370ce8e0269165beadbd2dee137d7e97e779b",
+          "image_size_bytes": 2248429,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0876",
+          "csv_dish_name": "Veg Dum Biryani",
+          "official_dish_name": "Veg Dum Biryani",
+          "image_filename": "D0876_Veg_Dum_Biryani.png",
+          "image_path": "/images/dishes/chennai/D0876_Veg_Dum_Biryani.png",
+          "sha256": "f21ab01032f54745a31e630decec0d210da2f9a23781c256d5c7f041725b2cf4",
+          "image_size_bytes": 2108973,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1800",
+          "csv_dish_name": "Veg Thali (Coastal) (Combo)",
+          "official_dish_name": "Veg Thali (Coastal) (Combo)",
+          "image_filename": "D1800_Veg_Thali_Coastal_Combo.png",
+          "image_path": "/images/dishes/chennai/D1800_Veg_Thali_Coastal_Combo.png",
+          "sha256": "8cfec190a8f959dbc294952e11bd24bfe6f3e8d4182358152c087f899a6cd936",
+          "image_size_bytes": 2384298,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0446",
+          "csv_dish_name": "Masala Dosa (Large)",
+          "official_dish_name": "Masala Dosa (Large)",
+          "image_filename": "D0446_Masala_Dosa_Large.png",
+          "image_path": "/images/dishes/chennai/D0446_Masala_Dosa_Large.png",
+          "sha256": "af56875ed683e7febb6e28c36015721587685818f7c61eb8d69ffb390fbd02b5",
+          "image_size_bytes": 2056147,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2234",
+          "csv_dish_name": "Lemon Rice (Combo)",
+          "official_dish_name": "Lemon Rice (Combo)",
+          "image_filename": "D2234_Lemon_Rice_Combo.png",
+          "image_path": "/images/dishes/chennai/D2234_Lemon_Rice_Combo.png",
+          "sha256": "8169069c53c456cff0834f8eb68853e8f5091345198ae5a674d9acca5c3b8d41",
+          "image_size_bytes": 2071525,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0891",
+          "csv_dish_name": "Veg Dum Biryani (Combo)",
+          "official_dish_name": "Veg Dum Biryani (Combo)",
+          "image_filename": "D0891_Veg_Dum_Biryani_Combo.png",
+          "image_path": "/images/dishes/chennai/D0891_Veg_Dum_Biryani_Combo.png",
+          "sha256": "ed256c86fe8f4d4b62ae671c3f5eecdc8a696526040eccbad7ba8ef56faf337f",
+          "image_size_bytes": 2219057,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2830",
+          "csv_dish_name": "Lemon Rice",
+          "official_dish_name": "Lemon Rice",
+          "image_filename": "D2830_Lemon_Rice.png",
+          "image_path": "/images/dishes/chennai/D2830_Lemon_Rice.png",
+          "sha256": "ce6c8fb38f2c4614316e6814e7cf1136718dd8c80926d34ef80df4e4ba669589",
+          "image_size_bytes": 2038325,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2226",
+          "csv_dish_name": "Masala Dosa",
+          "official_dish_name": "Masala Dosa",
+          "image_filename": "D2226_Masala_Dosa.png",
+          "image_path": "/images/dishes/chennai/D2226_Masala_Dosa.png",
+          "sha256": "7240639a1a7801cf35857b0b5d2523034e7b864dd89b71ab4f7e261bb101e072",
+          "image_size_bytes": 2203279,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1188",
+          "csv_dish_name": "Veg Thali (Coastal) (Regular)",
+          "official_dish_name": "Veg Thali (Coastal) (Regular)",
+          "image_filename": "D1188_Veg_Thali_Coastal_Regular.png",
+          "image_path": "/images/dishes/chennai/D1188_Veg_Thali_Coastal_Regular.png",
+          "sha256": "fbb5653fccca0620b03b53d55212817fcd13f650fdb680b1fd350f3a087068fb",
+          "image_size_bytes": 2204111,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1027",
+          "csv_dish_name": "Rava Upma",
+          "official_dish_name": "Rava Upma",
+          "image_filename": "D1027_Rava_Upma.png",
+          "image_path": "/images/dishes/chennai/D1027_Rava_Upma.png",
+          "sha256": "d5d6f11cc3cc10ee507150235b1f5dc7b8490a69e907e8450bd8f4078e16eda4",
+          "image_size_bytes": 2144104,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2989",
+          "csv_dish_name": "Schezwan Fried Rice (Combo)",
+          "official_dish_name": "Schezwan Fried Rice (Combo)",
+          "image_filename": "D2989_Schezwan_Fried_Rice_Combo.png",
+          "image_path": "/images/dishes/chennai/D2989_Schezwan_Fried_Rice_Combo.png",
+          "sha256": "2caa427e1c41ee1d0e714ce85cd58d21ed28e815ae2504e1b1bcf459a7851fcd",
+          "image_size_bytes": 1928927,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1032",
+          "csv_dish_name": "Mysore Masala Dosa",
+          "official_dish_name": "Mysore Masala Dosa",
+          "image_filename": "D1032_Mysore_Masala_Dosa.png",
+          "image_path": "/images/dishes/chennai/D1032_Mysore_Masala_Dosa.png",
+          "sha256": "df72f493c22d690f816fb9820e5a1483aba9cd656e161cf87feacefbd63af830",
+          "image_size_bytes": 1989558,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2978",
+          "csv_dish_name": "Veg Hakka Noodles",
+          "official_dish_name": "Veg Hakka Noodles",
+          "image_filename": "D2978_Veg_Hakka_Noodles.png",
+          "image_path": "/images/dishes/chennai/D2978_Veg_Hakka_Noodles.png",
+          "sha256": "70571a4aa58654c60af52f6bf5ffc2ba5dcb71c097450063320fe6bcece8f8e5",
+          "image_size_bytes": 2132937,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2988",
+          "csv_dish_name": "Veg Hakka Noodles (Combo)",
+          "official_dish_name": "Veg Hakka Noodles (Combo)",
+          "image_filename": "D2988_Veg_Hakka_Noodles_Combo.png",
+          "image_path": "/images/dishes/chennai/D2988_Veg_Hakka_Noodles_Combo.png",
+          "sha256": "996d24b1068a54fb9e829d89abbca8063cc3c42352c9df9f786069d609ac6eb7",
+          "image_size_bytes": 1840984,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2840",
+          "csv_dish_name": "Masala Dosa (Large)",
+          "official_dish_name": "Masala Dosa (Large)",
+          "image_filename": "D2840_Masala_Dosa_Large.png",
+          "image_path": "/images/dishes/chennai/D2840_Masala_Dosa_Large.png",
+          "sha256": "c0c5a92f378bab504d3e90f4c02c1a2af846ae71a09aa2ea409574b8471ff17d",
+          "image_size_bytes": 2186172,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0740",
+          "csv_dish_name": "Millet Khichdi (Regular)",
+          "official_dish_name": "Millet Khichdi (Regular)",
+          "image_filename": "D0740_Millet_Khichdi_Regular.png",
+          "image_path": "/images/dishes/chennai/D0740_Millet_Khichdi_Regular.png",
+          "sha256": "decb001355ca24110b43d12cfc5addb66c17f510643134dc0bf6d358c784420f",
+          "image_size_bytes": 2154243,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2238",
+          "csv_dish_name": "Medu Vada (Special)",
+          "official_dish_name": "Medu Vada (Special)",
+          "image_filename": "D2238_Medu_Vada_Special.png",
+          "image_path": "/images/dishes/chennai/D2238_Medu_Vada_Special.png",
+          "sha256": "3f110a3a07c1ef28976f60661a92c98c01e6cc6b0b5864790967cd1db560d4cc",
+          "image_size_bytes": 2135700,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0744",
+          "csv_dish_name": "Sprouts Chaat (Large)",
+          "official_dish_name": "Sprouts Chaat (Large)",
+          "image_filename": "D0744_Sprouts_Chaat_Large.png",
+          "image_path": "/images/dishes/chennai/D0744_Sprouts_Chaat_Large.png",
+          "sha256": "3e8839296c71d94decdf786e2c5b20463360d3c411b70596ebf61557f96c20b5",
+          "image_size_bytes": 2639777,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1338",
+          "csv_dish_name": "Sprouts Chaat (Combo)",
+          "official_dish_name": "Sprouts Chaat (Combo)",
+          "image_filename": "D1338_Sprouts_Chaat_Combo.png",
+          "image_path": "/images/dishes/chennai/D1338_Sprouts_Chaat_Combo.png",
+          "sha256": "f7edf57feb4af465316b2249866d86896a49a801b352e26fda00af66477d50ff",
+          "image_size_bytes": 2211386,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0139",
+          "csv_dish_name": "Millet Khichdi (Regular)",
+          "official_dish_name": "Millet Khichdi (Regular)",
+          "image_filename": "D0139_Millet_Khichdi_Regular.png",
+          "image_path": "/images/dishes/chennai/D0139_Millet_Khichdi_Regular.png",
+          "sha256": "83d7e202da089d91a6fbab4aacea06ff7909a0b41f0eb004e1276b6a4fc76cbf",
+          "image_size_bytes": 2258733,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0589",
+          "csv_dish_name": "Veg Thali (Coastal) (Special)",
+          "official_dish_name": "Veg Thali (Coastal) (Special)",
+          "image_filename": "D0589_Veg_Thali_Coastal_Special.png",
+          "image_path": "/images/dishes/chennai/D0589_Veg_Thali_Coastal_Special.png",
+          "sha256": "d519ee513280967c9a6312207cf7f589ad2055264ecf65c2eb05b6769835744b",
+          "image_size_bytes": 2302019,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0733",
+          "csv_dish_name": "Millet Khichdi (Large)",
+          "official_dish_name": "Millet Khichdi (Large)",
+          "image_filename": "D0733_Millet_Khichdi_Large.png",
+          "image_path": "/images/dishes/chennai/D0733_Millet_Khichdi_Large.png",
+          "sha256": "26ad9c51318d8af864d8a5a57a5596a25d92c6a5c404e422505668f9a65e5292",
+          "image_size_bytes": 2235636,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0730",
+          "csv_dish_name": "Quinoa Salad",
+          "official_dish_name": "Quinoa Salad",
+          "image_filename": "D0730_Quinoa_Salad.png",
+          "image_path": "/images/dishes/chennai/D0730_Quinoa_Salad.png",
+          "sha256": "c6ca52e71ac19f2363a50f054a64e09f86677deaa4bcc0c51124e9dd8c869742",
+          "image_size_bytes": 2110007,
+          "name_exactly_equal": true
+        }
+      ],
+      "missing_dish_ids": [
+        {
+          "dish_id": "D1490",
+          "note": "Paneer Biryani (Regular)",
+          "source": "archive_readme"
+        }
+      ],
+      "unmatched_csv_entries": [],
+      "unmatched_archive_images": [],
+      "duplicate_file_hashes": [],
+      "invalid_images": [],
+      "archive_crc_error": null,
+      "mapped_count": 23
+    },
+    "mumbai": {
+      "official_city": "Mumbai",
+      "source_archive": "mumbaidishes_with_dish_ids_and_names.zip",
+      "archive_image_entries": 24,
+      "images_extracted": 24,
+      "mapped_dish_ids": [
+        {
+          "dish_id": "D1676",
+          "csv_dish_name": "Veg Dum Biryani",
+          "official_dish_name": "Veg Dum Biryani",
+          "image_filename": "D1676_Veg_Dum_Biryani.png",
+          "image_path": "/images/dishes/mumbai/D1676_Veg_Dum_Biryani.png",
+          "sha256": "7c925821183fe8ece78849f747d079f68ccc9459243d806e88b663ee1386f326",
+          "image_size_bytes": 2182463,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1696",
+          "csv_dish_name": "Veg Dum Biryani (Combo)",
+          "official_dish_name": "Veg Dum Biryani (Combo)",
+          "image_filename": "D1696_Veg_Dum_Biryani_Combo.png",
+          "image_path": "/images/dishes/mumbai/D1696_Veg_Dum_Biryani_Combo.png",
+          "sha256": "5e6a47009572fd181392dc7ce2a05f19c9a0c680959ce25d70873385550ae373",
+          "image_size_bytes": 2032350,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2287",
+          "csv_dish_name": "Veg Manchurian (Regular)",
+          "official_dish_name": "Veg Manchurian (Regular)",
+          "image_filename": "D2287_Veg_Manchurian_Regular.png",
+          "image_path": "/images/dishes/mumbai/D2287_Veg_Manchurian_Regular.png",
+          "sha256": "2c46e9108dd18452a236a6c27382c91ffa626d1b62213ef36765aa7a45c4724a",
+          "image_size_bytes": 2087198,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1229",
+          "csv_dish_name": "Dabeli",
+          "official_dish_name": "Dabeli",
+          "image_filename": "D1229_Dabeli.png",
+          "image_path": "/images/dishes/mumbai/D1229_Dabeli.png",
+          "sha256": "b8bb9f9bcec603fb8a1dc047610c8bac403383915a9e264b830ab2e2d8fe786e",
+          "image_size_bytes": 2163935,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2886",
+          "csv_dish_name": "Veg Dum Biryani (Combo)",
+          "official_dish_name": "Veg Dum Biryani (Combo)",
+          "image_filename": "D2886_Veg_Dum_Biryani_Combo.png",
+          "image_path": "/images/dishes/mumbai/D2886_Veg_Dum_Biryani_Combo.png",
+          "sha256": "5505720b90661ee6a9d20a5bb51152094df5e257ce6f84d0f3e1ba5d2e227379",
+          "image_size_bytes": 2081416,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1084",
+          "csv_dish_name": "Veg Dum Biryani (Combo)",
+          "official_dish_name": "Veg Dum Biryani (Combo)",
+          "image_filename": "D1084_Veg_Dum_Biryani_Combo.png",
+          "image_path": "/images/dishes/mumbai/D1084_Veg_Dum_Biryani_Combo.png",
+          "sha256": "e1885dbe111d99256fbfbc78b457c413c620d96d99a229a97d725f16bd8a861e",
+          "image_size_bytes": 2296497,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2134",
+          "csv_dish_name": "Sprouts Chaat (Special)",
+          "official_dish_name": "Sprouts Chaat (Special)",
+          "image_filename": "D2134_Sprouts_Chaat_Special.png",
+          "image_path": "/images/dishes/mumbai/D2134_Sprouts_Chaat_Special.png",
+          "sha256": "6a5cd6c13ed5392a943da671c117887e00e76d23bc75f2f07281c86c4c76bc4e",
+          "image_size_bytes": 2609828,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1685",
+          "csv_dish_name": "Veg Dum Biryani (Large)",
+          "official_dish_name": "Veg Dum Biryani (Large)",
+          "image_filename": "D1685_Veg_Dum_Biryani_Large.png",
+          "image_path": "/images/dishes/mumbai/D1685_Veg_Dum_Biryani_Large.png",
+          "sha256": "81a77232465278ae7c30e942805fa8d71e942090d31470bf0d62f4fda5d034aa",
+          "image_size_bytes": 2292948,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1228",
+          "csv_dish_name": "Pani Puri",
+          "official_dish_name": "Pani Puri",
+          "image_filename": "D1228_Pani_Puri.png",
+          "image_path": "/images/dishes/mumbai/D1228_Pani_Puri.png",
+          "sha256": "40160e0d407c02b34ce1e01784467c1cad6d3d9830e0d1631c4826d2d8d4d9be",
+          "image_size_bytes": 2038831,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1382",
+          "csv_dish_name": "Veg Thali (Coastal) (Regular)",
+          "official_dish_name": "Veg Thali (Coastal) (Regular)",
+          "image_filename": "D1382_Veg_Thali_Coastal_Regular.png",
+          "image_path": "/images/dishes/mumbai/D1382_Veg_Thali_Coastal_Regular.png",
+          "sha256": "4a5130c5a54bfb4ab68f66da62b5d8a5cb13bf0db71ed063edb244fc68e747ec",
+          "image_size_bytes": 2221528,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2884",
+          "csv_dish_name": "Veg Dum Biryani (Combo)",
+          "official_dish_name": "Veg Dum Biryani (Combo)",
+          "image_filename": "D2884_Veg_Dum_Biryani_Combo.png",
+          "image_path": "/images/dishes/mumbai/D2884_Veg_Dum_Biryani_Combo.png",
+          "sha256": "11f1a42f213d5e86b8cee69b1259e8d1612b8195874eb08a4818fa17aca1acb9",
+          "image_size_bytes": 2505607,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0946",
+          "csv_dish_name": "Paneer Tikka Salad (Combo)",
+          "official_dish_name": "Paneer Tikka Salad (Combo)",
+          "image_filename": "D0946_Paneer_Tikka_Salad_Combo.png",
+          "image_path": "/images/dishes/mumbai/D0946_Paneer_Tikka_Salad_Combo.png",
+          "sha256": "f0994f265e0fb8d013644c79694279387b45825f67a827cf1723d82754ae065a",
+          "image_size_bytes": 2199865,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2727",
+          "csv_dish_name": "Paneer Tikka Salad",
+          "official_dish_name": "Paneer Tikka Salad",
+          "image_filename": "D2727_Paneer_Tikka_Salad.png",
+          "image_path": "/images/dishes/mumbai/D2727_Paneer_Tikka_Salad.png",
+          "sha256": "4ee359360a15b674a7dd88f80409ead11c5a1faf4165bd32f1610a54b8d1b496",
+          "image_size_bytes": 2364532,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2728",
+          "csv_dish_name": "Sprouts Chaat",
+          "official_dish_name": "Sprouts Chaat",
+          "image_filename": "D2728_Sprouts_Chaat.png",
+          "image_path": "/images/dishes/mumbai/D2728_Sprouts_Chaat.png",
+          "sha256": "82338277273c0399d25f792fae1bab7009e623ec2ce2aa8a975adc4443acd36d",
+          "image_size_bytes": 2130969,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2444",
+          "csv_dish_name": "Masala Dosa (Large)",
+          "official_dish_name": "Masala Dosa (Large)",
+          "image_filename": "D2444_Masala_Dosa_Large.png",
+          "image_path": "/images/dishes/mumbai/D2444_Masala_Dosa_Large.png",
+          "sha256": "31dfa6d1748989b16fd7140bb31037604089589fd991ba0c281599fdc0552132",
+          "image_size_bytes": 2260536,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2449",
+          "csv_dish_name": "Idli Sambar (Large)",
+          "official_dish_name": "Idli Sambar (Large)",
+          "image_filename": "D2449_Idli_Sambar_Large.png",
+          "image_path": "/images/dishes/mumbai/D2449_Idli_Sambar_Large.png",
+          "sha256": "7d43b7496f8ec1556be3b69e92e7aecb015dddde9e050873fafe623342871bfb",
+          "image_size_bytes": 2081665,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0792",
+          "csv_dish_name": "Veg Thali (Coastal) (Special)",
+          "official_dish_name": "Veg Thali (Coastal) (Special)",
+          "image_filename": "D0792_Veg_Thali_Coastal_Special.png",
+          "image_path": "/images/dishes/mumbai/D0792_Veg_Thali_Coastal_Special.png",
+          "sha256": "71979ffcffae82fe88102b09476f00c0071a4638fabdb73bc2527cff2f621ee6",
+          "image_size_bytes": 2383143,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1535",
+          "csv_dish_name": "Millet Khichdi (Combo)",
+          "official_dish_name": "Millet Khichdi (Combo)",
+          "image_filename": "D1535_Millet_Khichdi_Combo.png",
+          "image_path": "/images/dishes/mumbai/D1535_Millet_Khichdi_Combo.png",
+          "sha256": "0e63fe2a8f3bcc98b8635f9695858e3b15a40827f7a3d69c3794e1d02b494035",
+          "image_size_bytes": 2344181,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1547",
+          "csv_dish_name": "Millet Khichdi (Combo)",
+          "official_dish_name": "Millet Khichdi (Combo)",
+          "image_filename": "D1547_Millet_Khichdi_Combo.png",
+          "image_path": "/images/dishes/mumbai/D1547_Millet_Khichdi_Combo.png",
+          "sha256": "3d10d766954218650bfe3d473fd7057ea87bdfaf3763558758e34be46f02d090",
+          "image_size_bytes": 2227170,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1083",
+          "csv_dish_name": "Paneer Biryani (Regular)",
+          "official_dish_name": "Paneer Biryani (Regular)",
+          "image_filename": "D1083_Paneer_Biryani_Regular.png",
+          "image_path": "/images/dishes/mumbai/D1083_Paneer_Biryani_Regular.png",
+          "sha256": "48b653d93aaa881c471d61bb52516b841aa6ef5a1f93553af2188cc2debca903",
+          "image_size_bytes": 2208228,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2137",
+          "csv_dish_name": "Sprouts Chaat (Combo)",
+          "official_dish_name": "Sprouts Chaat (Combo)",
+          "image_filename": "D2137_Sprouts_Chaat_Combo.png",
+          "image_path": "/images/dishes/mumbai/D2137_Sprouts_Chaat_Combo.png",
+          "sha256": "95f9b398f15f9d161dc7b7e965faf3dd5810b0683d7735648a5df28498902808",
+          "image_size_bytes": 2058712,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2145",
+          "csv_dish_name": "Paneer Tikka Salad (Large)",
+          "official_dish_name": "Paneer Tikka Salad (Large)",
+          "image_filename": "D2145_Paneer_Tikka_Salad_Large.png",
+          "image_path": "/images/dishes/mumbai/D2145_Paneer_Tikka_Salad_Large.png",
+          "sha256": "dd79f6fd770b6e9000f79d7135f62c8ad6d4fe0d31f75bf2d01baccadea1fbaf",
+          "image_size_bytes": 2403838,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1682",
+          "csv_dish_name": "Veg Dum Biryani (Regular)",
+          "official_dish_name": "Veg Dum Biryani (Regular)",
+          "image_filename": "D1682_Veg_Dum_Biryani_Regular.png",
+          "image_path": "/images/dishes/mumbai/D1682_Veg_Dum_Biryani_Regular.png",
+          "sha256": "dbbe77b47fef0dfc462d8139f0e3613304ca56413169b13e645f2be048e766a8",
+          "image_size_bytes": 2062359,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1834",
+          "csv_dish_name": "Mysore Masala Dosa (Large)",
+          "official_dish_name": "Mysore Masala Dosa (Large)",
+          "image_filename": "D1834_Mysore_Masala_Dosa_Large.png",
+          "image_path": "/images/dishes/mumbai/D1834_Mysore_Masala_Dosa_Large.png",
+          "sha256": "155dce9436dd7151f30409ee5f58e49e8acc079e246553a63f7340a912ea294f",
+          "image_size_bytes": 2071419,
+          "name_exactly_equal": true
+        }
+      ],
+      "missing_dish_ids": [],
+      "unmatched_csv_entries": [],
+      "unmatched_archive_images": [],
+      "duplicate_file_hashes": [],
+      "invalid_images": [],
+      "archive_crc_error": null,
+      "mapped_count": 24
+    },
+    "delhi": {
+      "official_city": "Delhi",
+      "source_archive": "delhifood_with_dish_ids_and_names.zip",
+      "archive_image_entries": 24,
+      "images_extracted": 24,
+      "mapped_dish_ids": [
+        {
+          "dish_id": "D1256",
+          "csv_dish_name": "Chilli Paneer",
+          "official_dish_name": "Chilli Paneer",
+          "image_filename": "D1256_Chilli_Paneer.png",
+          "image_path": "/images/dishes/delhi/D1256_Chilli_Paneer.png",
+          "sha256": "a3487b1b35d8ba0b4b09c4faf8078e43a2f597d05feb45b0dcfb10b9dca7604c",
+          "image_size_bytes": 1932371,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0522",
+          "csv_dish_name": "Pav Bhaji (Regular)",
+          "official_dish_name": "Pav Bhaji (Regular)",
+          "image_filename": "D0522_Pav_Bhaji_Regular.png",
+          "image_path": "/images/dishes/delhi/D0522_Pav_Bhaji_Regular.png",
+          "sha256": "4c0a8828288408bbda1959cc330cad4cf048af4dfc300057a99af6a7717c559e",
+          "image_size_bytes": 1948760,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1275",
+          "csv_dish_name": "Veg Hakka Noodles (Large)",
+          "official_dish_name": "Veg Hakka Noodles (Large)",
+          "image_filename": "D1275_Veg_Hakka_Noodles_Large.png",
+          "image_path": "/images/dishes/delhi/D1275_Veg_Hakka_Noodles_Large.png",
+          "sha256": "50aa6a71d64c720e9ce21217e3dda94cb8d8c342dffe478446c8e210a232acff",
+          "image_size_bytes": 1971614,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0224",
+          "csv_dish_name": "Aloo Paratha (Large)",
+          "official_dish_name": "Aloo Paratha (Large)",
+          "image_filename": "D0224_Aloo_Paratha_Large.png",
+          "image_path": "/images/dishes/delhi/D0224_Aloo_Paratha_Large.png",
+          "sha256": "840504e06f1ed32e1daa714a463c376b564266959850c9bc5b15799ff4957935",
+          "image_size_bytes": 2534564,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1854",
+          "csv_dish_name": "Chilli Paneer",
+          "official_dish_name": "Chilli Paneer",
+          "image_filename": "D1854_Chilli_Paneer.png",
+          "image_path": "/images/dishes/delhi/D1854_Chilli_Paneer.png",
+          "sha256": "9d8b9d765049d6683b611189f539a3cf427a41cc43098bf239093192c16e88e8",
+          "image_size_bytes": 2202688,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1273",
+          "csv_dish_name": "Veg Manchurian (Special)",
+          "official_dish_name": "Veg Manchurian (Special)",
+          "image_filename": "D1273_Veg_Manchurian_Special.png",
+          "image_path": "/images/dishes/delhi/D1273_Veg_Manchurian_Special.png",
+          "sha256": "0b1ef534dac135f9e984421d3a114dfaf702e9297a1b517dee6e9eff31bd9ee0",
+          "image_size_bytes": 2105610,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2153",
+          "csv_dish_name": "Gulab Jamun",
+          "official_dish_name": "Gulab Jamun",
+          "image_filename": "D2153_Gulab_Jamun.png",
+          "image_path": "/images/dishes/delhi/D2153_Gulab_Jamun.png",
+          "sha256": "44ae3b48cf8cded5ca6719dde675ab721619946c8f3d2b3e97759172d0cdf1b1",
+          "image_size_bytes": 2201041,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2623",
+          "csv_dish_name": "Jeera Rice (Large)",
+          "official_dish_name": "Jeera Rice (Large)",
+          "image_filename": "D2623_Jeera_Rice_Large.png",
+          "image_path": "/images/dishes/delhi/D2623_Jeera_Rice_Large.png",
+          "sha256": "12a38110f7eae0adae213efd7d0e531ffc3ebc48edec6ca56a8fa8c499f7c336",
+          "image_size_bytes": 2234135,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1412",
+          "csv_dish_name": "Millet Khichdi (Regular)",
+          "official_dish_name": "Millet Khichdi (Regular)",
+          "image_filename": "D1412_Millet_Khichdi_Regular.png",
+          "image_path": "/images/dishes/delhi/D1412_Millet_Khichdi_Regular.png",
+          "sha256": "6c3bcf1a9adb6f4ea25fcbff4be62818c52f70eda7c59d47ec1de54e9009ec2d",
+          "image_size_bytes": 2346275,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0218",
+          "csv_dish_name": "Kadai Paneer (Regular)",
+          "official_dish_name": "Kadai Paneer (Regular)",
+          "image_filename": "D0218_Kadai_Paneer_Regular.png",
+          "image_path": "/images/dishes/delhi/D0218_Kadai_Paneer_Regular.png",
+          "sha256": "dc7485a772fada315541db8dfb868337b0bade5d89a5e9188d68642b48cf05b4",
+          "image_size_bytes": 2109925,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2773",
+          "csv_dish_name": "Gulab Jamun (Combo)",
+          "official_dish_name": "Gulab Jamun (Combo)",
+          "image_filename": "D2773_Gulab_Jamun_Combo.png",
+          "image_path": "/images/dishes/delhi/D2773_Gulab_Jamun_Combo.png",
+          "sha256": "ed5c2a3ecd73646bac97cf2b75406ed85800fb84fc3a91924255dd2dadd312e7",
+          "image_size_bytes": 2260967,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1703",
+          "csv_dish_name": "Pani Puri",
+          "official_dish_name": "Pani Puri",
+          "image_filename": "D1703_Pani_Puri.png",
+          "image_path": "/images/dishes/delhi/D1703_Pani_Puri.png",
+          "sha256": "a19cf210132d88761021d5f9c50d2550f9d9ec0a8c27922be5aec700c65d663c",
+          "image_size_bytes": 2106302,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2159",
+          "csv_dish_name": "Gulab Jamun (Regular)",
+          "official_dish_name": "Gulab Jamun (Regular)",
+          "image_filename": "D2159_Gulab_Jamun_Regular.png",
+          "image_path": "/images/dishes/delhi/D2159_Gulab_Jamun_Regular.png",
+          "sha256": "48c539012c885a178d1e8d12de6cfd4682332e84cf8c64a744ef397a340d6149",
+          "image_size_bytes": 2272135,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1267",
+          "csv_dish_name": "Veg Manchurian (Combo)",
+          "official_dish_name": "Veg Manchurian (Combo)",
+          "image_filename": "D1267_Veg_Manchurian_Combo.png",
+          "image_path": "/images/dishes/delhi/D1267_Veg_Manchurian_Combo.png",
+          "sha256": "7151e335accf6b88e40e97c10afe30cca34f08574bf160e5bf7e5dc268d9148f",
+          "image_size_bytes": 2104777,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2155",
+          "csv_dish_name": "Peanut Chikki",
+          "official_dish_name": "Peanut Chikki",
+          "image_filename": "D2155_Peanut_Chikki.png",
+          "image_path": "/images/dishes/delhi/D2155_Peanut_Chikki.png",
+          "sha256": "ab6a0f08e03d32385775bd3dd7dc06f67464fe9a619c4e83c9488f4b160aaa1a",
+          "image_size_bytes": 2436639,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0505",
+          "csv_dish_name": "Vada Pav",
+          "official_dish_name": "Vada Pav",
+          "image_filename": "D0505_Vada_Pav.png",
+          "image_path": "/images/dishes/delhi/D0505_Vada_Pav.png",
+          "sha256": "7f43babb2fbd7c4458704ac7d281ac42a095bfb5fdabcc708fdd0cf6c88db3f9",
+          "image_size_bytes": 2072978,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1109",
+          "csv_dish_name": "Pav Bhaji (Combo)",
+          "official_dish_name": "Pav Bhaji (Combo)",
+          "image_filename": "D1109_Pav_Bhaji_Combo.png",
+          "image_path": "/images/dishes/delhi/D1109_Pav_Bhaji_Combo.png",
+          "sha256": "fd77f2e3ba3e165e37dda9526b8d58f1f838fbb3b3cb80518fd89268c1080a27",
+          "image_size_bytes": 2556233,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0053",
+          "csv_dish_name": "Chilli Paneer",
+          "official_dish_name": "Chilli Paneer",
+          "image_filename": "D0053_Chilli_Paneer.png",
+          "image_path": "/images/dishes/delhi/D0053_Chilli_Paneer.png",
+          "sha256": "68e060256ce095228a729bfb4ab667875f07a1602d13e9d6fa45f508f4583960",
+          "image_size_bytes": 1970962,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2760",
+          "csv_dish_name": "Gulab Jamun (Large)",
+          "official_dish_name": "Gulab Jamun (Large)",
+          "image_filename": "D2760_Gulab_Jamun_Large.png",
+          "image_path": "/images/dishes/delhi/D2760_Gulab_Jamun_Large.png",
+          "sha256": "1dffaa73eaab7167a9a660f103b02a361786a190d3b52a4c6b839ed50742b1c4",
+          "image_size_bytes": 2069314,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1407",
+          "csv_dish_name": "Millet Khichdi (Special)",
+          "official_dish_name": "Millet Khichdi (Special)",
+          "image_filename": "D1407_Millet_Khichdi_Special.png",
+          "image_path": "/images/dishes/delhi/D1407_Millet_Khichdi_Special.png",
+          "sha256": "3462afc8e698600e537800f47c160e720e75820b7ee4711ba178944c7586f962",
+          "image_size_bytes": 2170979,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1567",
+          "csv_dish_name": "Rasmalai (Large)",
+          "official_dish_name": "Rasmalai (Large)",
+          "image_filename": "D1567_Rasmalai_Large.png",
+          "image_path": "/images/dishes/delhi/D1567_Rasmalai_Large.png",
+          "sha256": "2e3446abb5ee2c9c31c6c7c0d8cb19ca61270ce05e49310d1acdccec68b3ed2a",
+          "image_size_bytes": 2165764,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0675",
+          "csv_dish_name": "Veg Manchurian (Large)",
+          "official_dish_name": "Veg Manchurian (Large)",
+          "image_filename": "D0675_Veg_Manchurian_Large.png",
+          "image_path": "/images/dishes/delhi/D0675_Veg_Manchurian_Large.png",
+          "sha256": "f57dc5367e31749a4430dda8ca829c5fcfcd57556ff7911088010042d1e550da",
+          "image_size_bytes": 2166364,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2007",
+          "csv_dish_name": "Kadai Paneer",
+          "official_dish_name": "Kadai Paneer",
+          "image_filename": "D2007_Kadai_Paneer.png",
+          "image_path": "/images/dishes/delhi/D2007_Kadai_Paneer.png",
+          "sha256": "3a757db85e01e70499cdc6cb017278b85514407daf6e5b192ff3c1a9c0d93b85",
+          "image_size_bytes": 2122395,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2307",
+          "csv_dish_name": "Pani Puri (Special)",
+          "official_dish_name": "Pani Puri (Special)",
+          "image_filename": "D2307_Pani_Puri_Special.png",
+          "image_path": "/images/dishes/delhi/D2307_Pani_Puri_Special.png",
+          "sha256": "ac845a487bfcd905b9f0e9b80581cd68798f959ee60f2c3d853f5a048f1f4413",
+          "image_size_bytes": 2687300,
+          "name_exactly_equal": true
+        }
+      ],
+      "missing_dish_ids": [],
+      "unmatched_csv_entries": [],
+      "unmatched_archive_images": [],
+      "duplicate_file_hashes": [],
+      "invalid_images": [],
+      "archive_crc_error": null,
+      "mapped_count": 24
+    },
+    "pune": {
+      "official_city": "Pune",
+      "source_archive": "punedishes_with_dish_ids_and_names.zip",
+      "archive_image_entries": 24,
+      "images_extracted": 24,
+      "mapped_dish_ids": [
+        {
+          "dish_id": "D0563",
+          "csv_dish_name": "Gulab Jamun (Regular)",
+          "official_dish_name": "Gulab Jamun (Regular)",
+          "image_filename": "D0563_Gulab_Jamun_Regular.png",
+          "image_path": "/images/dishes/pune/D0563_Gulab_Jamun_Regular.png",
+          "sha256": "a36d0851f2354e076c4df835f13643c7ee17fd097f299bada17bd62953867da0",
+          "image_size_bytes": 1920284,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1472",
+          "csv_dish_name": "Schezwan Fried Rice (Combo)",
+          "official_dish_name": "Schezwan Fried Rice (Combo)",
+          "image_filename": "D1472_Schezwan_Fried_Rice_Combo.png",
+          "image_path": "/images/dishes/pune/D1472_Schezwan_Fried_Rice_Combo.png",
+          "sha256": "5449726e3c941ecf08d80e216cfe817c8293adb905c810215d57ada3db9009d1",
+          "image_size_bytes": 2465895,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0869",
+          "csv_dish_name": "Chilli Paneer (Regular)",
+          "official_dish_name": "Chilli Paneer (Regular)",
+          "image_filename": "D0869_Chilli_Paneer_Regular.png",
+          "image_path": "/images/dishes/pune/D0869_Chilli_Paneer_Regular.png",
+          "sha256": "22898584fbf5604a2f0d54cb65b700f96b5af3a39de11f7d41615a76722d29b9",
+          "image_size_bytes": 2068986,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2205",
+          "csv_dish_name": "Jeera Rice",
+          "official_dish_name": "Jeera Rice",
+          "image_filename": "D2205_Jeera_Rice.png",
+          "image_path": "/images/dishes/pune/D2205_Jeera_Rice.png",
+          "sha256": "c507317b502e96a2e1ef090e769987dce2c139daf10817a1dbc995daeefdb321",
+          "image_size_bytes": 2090646,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2505",
+          "csv_dish_name": "Vada Pav",
+          "official_dish_name": "Vada Pav",
+          "image_filename": "D2505_Vada_Pav.png",
+          "image_path": "/images/dishes/pune/D2505_Vada_Pav.png",
+          "sha256": "f5d1d8147781f19b3e09c6d175c6c840428f7c14e3fdf139af466ab99c063687",
+          "image_size_bytes": 2222426,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0701",
+          "csv_dish_name": "Rava Upma",
+          "official_dish_name": "Rava Upma",
+          "image_filename": "D0701_Rava_Upma.png",
+          "image_path": "/images/dishes/pune/D0701_Rava_Upma.png",
+          "sha256": "a2bb56677b58f39645f8a6314e19f25e0fec187a248ca46f914e964b73934a90",
+          "image_size_bytes": 2162493,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0723",
+          "csv_dish_name": "Idli Sambar (Regular)",
+          "official_dish_name": "Idli Sambar (Regular)",
+          "image_filename": "D0723_Idli_Sambar_Regular.png",
+          "image_path": "/images/dishes/pune/D0723_Idli_Sambar_Regular.png",
+          "sha256": "b6fded0f9f919d4de5fed0ce5b91f9a0378d8ff2ab90ea595c0ed342739212fc",
+          "image_size_bytes": 1969937,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1307",
+          "csv_dish_name": "Vada Pav (Special)",
+          "official_dish_name": "Vada Pav (Special)",
+          "image_filename": "D1307_Vada_Pav_Special.png",
+          "image_path": "/images/dishes/pune/D1307_Vada_Pav_Special.png",
+          "sha256": "62ed37291ffdddd1c433cd5c8aff73baedb0156447768a9074efc42065c39b29",
+          "image_size_bytes": 2250984,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2072",
+          "csv_dish_name": "Veg Manchurian (Combo)",
+          "official_dish_name": "Veg Manchurian (Combo)",
+          "image_filename": "D2072_Veg_Manchurian_Combo.png",
+          "image_path": "/images/dishes/pune/D2072_Veg_Manchurian_Combo.png",
+          "sha256": "b0ec69302957d232a2e062d7718a0d7787a21754051cf86161eea02983f17cb8",
+          "image_size_bytes": 1984545,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0553",
+          "csv_dish_name": "Rasmalai",
+          "official_dish_name": "Rasmalai",
+          "image_filename": "D0553_Rasmalai.png",
+          "image_path": "/images/dishes/pune/D0553_Rasmalai.png",
+          "sha256": "edb5a03e14f5101ed886ead246e4eccb46f119b845bdfd4780899e368b085fd3",
+          "image_size_bytes": 1883460,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1466",
+          "csv_dish_name": "Veg Hakka Noodles (Combo)",
+          "official_dish_name": "Veg Hakka Noodles (Combo)",
+          "image_filename": "D1466_Veg_Hakka_Noodles_Combo.png",
+          "image_path": "/images/dishes/pune/D1466_Veg_Hakka_Noodles_Combo.png",
+          "sha256": "c5e57a11bf9cc6d3fe0e043c081fde80e9145561c340c2991a846450e17ae246",
+          "image_size_bytes": 1979684,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1924",
+          "csv_dish_name": "Dabeli (Special)",
+          "official_dish_name": "Dabeli (Special)",
+          "image_filename": "D1924_Dabeli_Special.png",
+          "image_path": "/images/dishes/pune/D1924_Dabeli_Special.png",
+          "sha256": "04f1178b2f6030088d51908627dda51c54b8965754dc6f78430af084c15c90f5",
+          "image_size_bytes": 2345534,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2675",
+          "csv_dish_name": "Chilli Paneer (Large)",
+          "official_dish_name": "Chilli Paneer (Large)",
+          "image_filename": "D2675_Chilli_Paneer_Large.png",
+          "image_path": "/images/dishes/pune/D2675_Chilli_Paneer_Large.png",
+          "sha256": "9db3ca0dff071b7fd1d0c10513e2fd7f1fa424df0836642a15f6c401a3db0588",
+          "image_size_bytes": 2159176,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1769",
+          "csv_dish_name": "Idli Sambar (Regular)",
+          "official_dish_name": "Idli Sambar (Regular)",
+          "image_filename": "D1769_Idli_Sambar_Regular.png",
+          "image_path": "/images/dishes/pune/D1769_Idli_Sambar_Regular.png",
+          "sha256": "908754424dfe5e5ee6d0c9c4ff391bb97fc67db5277e920ca4d496fb48a620ae",
+          "image_size_bytes": 2336554,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D1773",
+          "csv_dish_name": "Rava Upma (Special)",
+          "official_dish_name": "Rava Upma (Special)",
+          "image_filename": "D1773_Rava_Upma_Special.png",
+          "image_path": "/images/dishes/pune/D1773_Rava_Upma_Special.png",
+          "sha256": "6ab4f3896c36aa3b93192541617bcb74b1792d770d613ed652e96b48552f6424",
+          "image_size_bytes": 2087725,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0263",
+          "csv_dish_name": "Veg Hakka Noodles (Regular)",
+          "official_dish_name": "Veg Hakka Noodles (Regular)",
+          "image_filename": "D0263_Veg_Hakka_Noodles_Regular.png",
+          "image_path": "/images/dishes/pune/D0263_Veg_Hakka_Noodles_Regular.png",
+          "sha256": "9feb41d131c806abcbb82966962aad091e2a7aa46aad7403e2936cc5af37855d",
+          "image_size_bytes": 2051158,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0270",
+          "csv_dish_name": "Veg Manchurian (Combo)",
+          "official_dish_name": "Veg Manchurian (Combo)",
+          "image_filename": "D0270_Veg_Manchurian_Combo.png",
+          "image_path": "/images/dishes/pune/D0270_Veg_Manchurian_Combo.png",
+          "sha256": "fd92b81c8c5c3fb4341453e67be3ae8ccff24a33f32b5bdf68fa3bd4ade8388f",
+          "image_size_bytes": 2163571,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0273",
+          "csv_dish_name": "Veg Hakka Noodles (Regular)",
+          "official_dish_name": "Veg Hakka Noodles (Regular)",
+          "image_filename": "D0273_Veg_Hakka_Noodles_Regular.png",
+          "image_path": "/images/dishes/pune/D0273_Veg_Hakka_Noodles_Regular.png",
+          "sha256": "7102946a33a03843a17280d69f48318d6821895640ed2408044cbfe6de9abff4",
+          "image_size_bytes": 2061545,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2354",
+          "csv_dish_name": "Fruit Custard",
+          "official_dish_name": "Fruit Custard",
+          "image_filename": "D2354_Fruit_Custard.png",
+          "image_path": "/images/dishes/pune/D2354_Fruit_Custard.png",
+          "sha256": "a0cafc31bc2204fbe1e21f85bd813ea72902a28a886f9ba39bbb7b320a7f5b5d",
+          "image_size_bytes": 1947127,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2357",
+          "csv_dish_name": "Peanut Chikki (Special)",
+          "official_dish_name": "Peanut Chikki (Special)",
+          "image_filename": "D2357_Peanut_Chikki_Special.png",
+          "image_path": "/images/dishes/pune/D2357_Peanut_Chikki_Special.png",
+          "sha256": "a6e87964c285eeab6abd2f2636e7dc16fee00c74c70ba9a64026e3a1b86a47ce",
+          "image_size_bytes": 2432466,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2369",
+          "csv_dish_name": "Gulab Jamun (Large)",
+          "official_dish_name": "Gulab Jamun (Large)",
+          "image_filename": "D2369_Gulab_Jamun_Large.png",
+          "image_path": "/images/dishes/pune/D2369_Gulab_Jamun_Large.png",
+          "sha256": "eb9c9bb10d470357d015394f8bef63657294211dc3df7115e8936b433c223801",
+          "image_size_bytes": 1970137,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D2509",
+          "csv_dish_name": "Dabeli (Large)",
+          "official_dish_name": "Dabeli (Large)",
+          "image_filename": "D2509_Dabeli_Large.png",
+          "image_path": "/images/dishes/pune/D2509_Dabeli_Large.png",
+          "sha256": "449610862379d224474e5c22d03fa33f6fe9edb77bceed18f8d2d7ef2bfff691",
+          "image_size_bytes": 2361175,
+          "name_exactly_equal": true
+        },
+        {
+          "dish_id": "D0554",
+          "csv_dish_name": "Rasmalai",
+          "official_dish_name": "Rasmalai",
+          "image_filename": "D0554_Rasmalai.png",
+          "image_path": "/images/dishes/pune/D0554_Rasmalai.png",
+          "sha256": "8c26784037d4c255af187f76fbad8d8237155a38bbcc5fb47a884ad75b8dd93e",
+          "image_size_bytes": 1932773,
+          "name_exactly_equal": true
+        }
+      ],
+      "missing_dish_ids": [
+        {
+          "dish_id": "D1001",
+          "dish_name": "Jeera Rice",
+          "source": "mapping_csv"
+        }
+      ],
+      "unmatched_csv_entries": [
+        {
+          "row": 25,
+          "dish_id": null,
+          "dish_name": null,
+          "image_filename": "Dabeli_Extra_Reference_No_Dish_ID.webp",
+          "reason": "csv_row_has_no_dish_id"
+        },
+        {
+          "row": 26,
+          "dish_id": "D1001",
+          "dish_name": "Jeera Rice",
+          "image_filename": "MISSING — no second Jeera Rice image supplied",
+          "reason": "image_not_supplied"
+        }
+      ],
+      "unmatched_archive_images": [
+        {
+          "filename": "Dabeli_Extra_Reference_No_Dish_ID.webp",
+          "reason": "not_mapped_to_an_official_dish"
+        }
+      ],
+      "duplicate_file_hashes": [],
+      "invalid_images": [],
+      "archive_crc_error": null,
+      "mapped_count": 23
+    }
+  },
+  "cross_city_duplicate_hashes": [],
+  "totals": {
+    "csv_rows": 144,
+    "images_extracted": 143,
+    "mapped_dish_ids": 142,
+    "missing_dish_ids": 2,
+    "unmatched_csv_entries": 2,
+    "unmatched_archive_images": 1,
+    "invalid_images": 0
+  }
+}

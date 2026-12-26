@@ -6,7 +6,38 @@ Twiggy Genie is a React and FastAPI food ordering application seeded from the In
 
 `backend/data` contains the original JSON/CSV dataset and intents. It has 120 restaurants, 3,000 dishes (25 each), six cities, and 40 intents. IDs are preserved. Restaurant descriptions are treated as untrusted data. The 46 bundled local food photos map to all 46 canonical dish names; menu variants reuse those paths through `src/data/foodImageMap.ts`, with a default image and load-error fallback.
 
-Restaurant covers (`public/images/restaurants/`) and city banners (`public/images/cities/`) are built by `python scripts/build_city_images.py` (needs Pillow) from the dataset and the dish photos. They are illustrative, not photos of the businesses.
+Restaurant cards use only the verified city-and-ID mappings described below. Old generated collage files at the root of `public/images/restaurants/` are retained but are not used for restaurant cards. Unmapped restaurants show the neutral building fallback. City banners in `public/images/cities/` remain illustrative.
+
+### City-specific dish photographs
+
+The supplied city ZIPs are validated against official dish IDs, cities, and names before extraction. Their 142 exact city-and-dish mappings are shared by `backend/data/city_dish_images.json` and `src/data/cityDishImageMap.ts`; API menu, cart, wishlist, and Genie dish results include `image_path` when an exact mapping exists. The archive data has no image for Chennai `D1490` or Pune `D1001`, and the Pune no-ID reference remains deliberately unmapped. The generated validation details are in `docs/city_dish_image_report.json`.
+
+To revalidate and regenerate the manifests from the supplied archives:
+
+```powershell
+python backend/scripts/integrate_city_dish_images.py --archives-dir "C:\path\to\city-image-zips"
+```
+
+### City-specific restaurant images
+
+The official dataset contains six cities, not seven. The original city archives plus the supplemental `Mumbai_Missing_Restaurant_Images_ID_Name.zip` contain 133 image entries. All 120 official restaurants now have an image matched by ID, name, and city under `public/images/restaurants/<city>/`. The 13 Mumbai images marked “Best-effort only” in the earlier archive are rejected; the supplemental archive provides exact-ID/name/cuisine replacement images for those restaurants.
+
+| City | Verified images | Neutral fallback |
+|---|---:|---:|
+| Bengaluru | 20 | 0 |
+| Mumbai | 20 | 0 |
+| Delhi | 20 | 0 |
+| Hyderabad | 20 | 0 |
+| Pune | 20 | 0 |
+| Chennai | 20 | 0 |
+
+Six duplicate SHA-256 groups affect verified mappings: four within the supplemental Mumbai archive (reused cuisine illustrations) and two across Hyderabad/Chennai. The full report lists each group and rejected earlier best-effort Mumbai mapping. The supplied readmes describe these assets as illustrative food imagery, not verified photographs of the restaurant businesses; the UI labels them accordingly.
+
+The generated frontend/backend manifests and detailed audit are `src/data/restaurantCityImageMap.ts`, `backend/data/restaurant_city_images.json`, and `docs/restaurant_image_report.json`. Revalidate/regenerate with:
+
+```powershell
+python backend/scripts/integrate_restaurant_images.py --archives-dir "C:\path\to\restaurant-image-zips"
+```
 
 ## Run the full stack with Docker
 
@@ -42,7 +73,7 @@ The backend uses MySQL when `MYSQL_HOST` is set. If it is unset, it uses a SQLit
 
 ## Genie
 
-The React chat calls `POST /api/genie/chat/stream`. Genie loads the authenticated profile and persisted conversation, requests tool calls from the official Google Gen AI SDK, executes commerce operations through the shared MCP tool implementations, and streams the final Gemini response over SSE. Conversation messages and pending confirmation IDs are stored in the database. Explicit order confirmation is checked by backend code; the model cannot create or bypass the confirmation ID.
+The React chat calls `POST /api/genie/chat/stream`. Genie loads the authenticated profile and persisted conversation, requests tool calls from the official Google Gen AI SDK, executes commerce operations through the shared MCP tool implementations, and streams the final Gemini response over SSE. Conversation messages, pending confirmation IDs, and order-preview approval details are stored in the database. An approval card displays the verified preview; rejecting preserves the cart, while approving sends an explicit confirmation through the same user-bound, expiring backend confirmation flow. Explicit order confirmation is checked by backend code; the model cannot create or bypass the confirmation ID. Signed-in users can save dishes to a persistent wishlist; guests are prompted to sign in to view their account wishlist.
 
 Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` in `.env`. The chat language selector supports English, Tamil, and Hindi; typed Tamil/Hindi scripts and common Tamil/Hindi transliterations are detected, while the selection guides voice recognition and replies. Voice input uses the browser Web Speech API after an explicit microphone click; voice output uses browser speech synthesis with mute and replay controls. Browser speech support and available language voices vary, so real-device microphone and voice checks are still required. Dish cards, menus, and Genie recommendations share backend cart quantities with plus/minus controls. Genie uses authenticated MCP tools for requested cart actions and must preview the current cart before human-confirmed checkout. If Gemini is unavailable or rejects the configured key/model, the existing fallback can still offer verified menu suggestions; it does not fake successful cart mutations.
 
@@ -75,6 +106,7 @@ Key endpoints:
 
 - `POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/me`
 - `GET/PUT /api/profile`, `GET/POST /api/profile/addresses`
+- `GET /api/wishlist`, `PUT/DELETE /api/wishlist/dishes/{dish_id}`
 - `GET /api/restaurants`, `GET /api/restaurants/{id}/menu`, `GET /api/restaurants/{id}/eta`
 - `GET/POST /api/cart`, `POST /api/cart/items`, `PATCH/DELETE /api/cart/items/{dish_id}`
 - `POST /api/orders/preview`, `POST /api/orders`, `GET /api/orders/{id}`, `POST /api/orders/{id}/cancel`, `GET /api/orders/{id}/events`
@@ -104,6 +136,19 @@ The seed validates the dataset and verifies database record counts before it rep
 
 ## Verification status and limits
 
-The backend unit/integration suite passes in SQLite mode, and Docker Compose configuration parses. The React TypeScript/Vite production build passes. MySQL/Redis startup and Playwright E2E were not verified: Docker Engine access was denied and the Playwright web-server readiness stalled in this sandbox. A live Gemini request failed at outbound DNS resolution, and LangGraph is declared in requirements but is not installed in this workspace. Run these checks on a system with Docker, Python package access, and Google API access before treating the deployment as verified.
+Verification in the current environment:
+
+- Backend suite: 31 tests passed.
+- TypeScript/Vite production build: passed.
+- Playwright suite: 11 tests passed.
+- G1 incremental AI SSE: backend and Playwright coverage passed, but live Gemini provider streaming was not executed.
+- G3 fallback, assignment, SSE, ETA and partner cancellation coverage passed in SQLite; live MySQL is not claimed.
+- Restaurant-image tests verify all 120 official ID/city mappings and city-specific card URLs.
+- Dish-image API and rendered menu mapping are checked.
+- Wishlist and approval flows are covered by backend and browser tests.
+- Live MySQL 8 verification is blocked: the Compose endpoint on port 3311 is refused; standalone MySQL listens on port 3307, but the available credentials are rejected.
+- Live Gemini/MCP/M4/M6 execution is blocked: `.env` is absent and `GEMINI_API_KEY` is not configured; `MYSQL_HOST` is also unset.
+- A live-only 25-intent runner exists at `backend/app/evaluations/run_live_evals.py`. Its executed result was blocked by missing `GEMINI_API_KEY` and `MYSQL_HOST`; offline intent preflight is not counted as live agent execution.
+- Online QR remains demo-only; no real payment provider is connected.
 
 

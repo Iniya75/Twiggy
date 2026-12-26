@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 import unicodedata
 
-CATEGORIES = ("All Eats", "Indian", "South Indian", "North Indian", "Chinese", "Biryani", "Desserts", "Seafood", "Street Food", "Healthy")
+CATEGORIES = ("All Eats", "Indian", "South Indian", "North Indian", "Chinese", "Biryani", "Cafe", "Desserts", "Seafood", "Street Food", "Healthy")
 
 # Cuisine metadata is authoritative where it directly names a category. Name terms
 # below cover the known official menu dishes when a cuisine label is broader.
@@ -13,6 +13,7 @@ CATEGORY_RULES = {
     "North Indian": {"cuisines": ("North Indian",), "terms": ("aloo paratha", "chole bhature", "dal makhani", "kadai paneer", "paneer butter masala", "rogan josh")},
     "Chinese": {"cuisines": ("Chinese",), "terms": ("fried rice", "hakka noodles", "manchurian", "kung pao", "chilli paneer")},
     "Biryani": {"cuisines": ("Biryani",), "terms": ("biryani",)},
+    "Cafe": {"cuisines": ("Cafe",), "terms": ()},
     "Desserts": {"cuisines": ("Desserts",), "terms": ("brownie", "fruit custard", "gulab jamun", "rasmalai", "chikki")},
     "Seafood": {"cuisines": ("Seafood",), "terms": ("crab", "fish fry", "prawn", "seafood")},
     "Street Food": {"cuisines": ("Street Food",), "terms": ("bhel puri", "dabeli", "kathi roll", "pani puri", "pav bhaji", "sprouts chaat", "vada pav")},

@@ -1,3 +1,5 @@
+import { CITY_DISH_IMAGE_MAP } from './cityDishImageMap';
+
 /**
  * Local image mapping for the 46 canonical foods in backend/data/dishes.json.
  * Dataset size/variant stays independent of this list: Regular, Large, Special,
@@ -52,36 +54,6 @@ export const FOOD_IMAGE_MAP = {
   'veg thali coastal': '46_veg_thali_coastal.jpg',
 } as const;
 
-const aliases: Record<string, keyof typeof FOOD_IMAGE_MAP> = {
-  'chicken biryani': 'hyderabadi chicken biryani',
-  'hyderabadi biryani': 'hyderabadi chicken biryani',
-  'dum biryani': 'veg dum biryani',
-  biryani: 'veg dum biryani',
-  'chicken roll': 'chicken kathi roll',
-  'kathi roll': 'chicken kathi roll',
-  'mysore dosa': 'mysore masala dosa',
-  'dosa': 'masala dosa',
-  'idli': 'idli sambar',
-  sambar: 'idli sambar',
-  'vada': 'medu vada',
-  'upma': 'rava upma',
-  'fried rice': 'schezwan fried rice',
-  noodles: 'veg hakka noodles',
-  'hakka noodles': 'veg hakka noodles',
-  'manchurian': 'veg manchurian',
-  'paneer curry': 'kadai paneer',
-  'paneer tikka': 'paneer tikka salad',
-  'north indian': 'dal makhani',
-  'south indian': 'idli sambar',
-  'chinese': 'veg hakka noodles',
-  'street food': 'pani puri',
-  'chaat': 'bhel puri',
-  'seafood': 'prawn curry',
-  'dessert': 'gulab jamun',
-  'cafe': 'chocolate brownie',
-  'thali': 'veg thali coastal',
-};
-
 const normalize = (value: string) => value
   .normalize('NFKD')
   .toLowerCase()
@@ -91,27 +63,38 @@ const normalize = (value: string) => value
   .replace(/\s+/g, ' ');
 
 const imagePath = (file: string) => `/images/foods/${file}`;
-export const DEFAULT_FOOD_IMAGE = imagePath(FOOD_IMAGE_MAP['veg thali coastal']);
 
-/** Resolve canonical names, dataset variants, aliases and close food categories. */
-export function getFoodImage(dish: string | { name?: string } | null | undefined): string {
-  const rawName = typeof dish === 'string' ? dish : dish?.name;
-  if (!rawName?.trim()) return DEFAULT_FOOD_IMAGE;
+/** Resolve only official dish names; unknown items use the UI's neutral placeholder. */
+type DishImageLookup = {
+  id?: string;
+  dish_id?: string;
+  name?: string;
+  city?: string;
+  restaurant_city?: string;
+  image_path?: string | null;
+};
+
+export function getFoodImage(
+  dish: string | DishImageLookup | null | undefined,
+  city?: string,
+  dishId?: string,
+): string | null {
+  const record = typeof dish === 'string' ? undefined : dish;
+  const rawName = typeof dish === 'string' ? dish : record?.name;
+  if (!rawName?.trim()) return null;
+  if (record?.image_path) return record.image_path;
+  const id = dishId ?? record?.id ?? record?.dish_id;
+  const dishCity = city ?? record?.city ?? record?.restaurant_city;
+  if (id && dishCity) {
+    const cityImage = CITY_DISH_IMAGE_MAP[`${dishCity.toLowerCase()}:${id}`];
+    if (cityImage) return cityImage;
+  } else if (id) {
+    const matches = Object.entries(CITY_DISH_IMAGE_MAP).filter(([key]) => key.endsWith(`:${id}`));
+    if (matches.length === 1) return matches[0][1];
+  }
   const name = normalize(rawName);
   const key = (Object.keys(FOOD_IMAGE_MAP) as Array<keyof typeof FOOD_IMAGE_MAP>)
     .find((candidate) => normalize(candidate) === name);
   if (key) return imagePath(FOOD_IMAGE_MAP[key]);
-  const alias = aliases[name];
-  if (alias) return imagePath(FOOD_IMAGE_MAP[alias]);
-
-  // Handle names like “Chef's Special Hyderabadi Chicken Biryani” without
-  // accidentally treating a generic “chicken” or “rice” as an exact dish.
-  const candidates = [...(Object.keys(FOOD_IMAGE_MAP) as Array<keyof typeof FOOD_IMAGE_MAP>), ...Object.keys(aliases)]
-    .sort((a, b) => b.length - a.length);
-  const match = candidates.find((candidate) => name.includes(candidate));
-  if (match) {
-    const resolved = aliases[match] ?? match as keyof typeof FOOD_IMAGE_MAP;
-    return imagePath(FOOD_IMAGE_MAP[resolved]);
-  }
-  return DEFAULT_FOOD_IMAGE;
+  return null;
 }

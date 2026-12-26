@@ -26,6 +26,34 @@
 - `python -m app.evaluations.run_evals`: deterministic catalogue preflight only; it does not execute live Gemini conversations.
 - Playwright E2E and local HTTP asset checks stalled/timed out in this sandbox. MySQL/Redis Compose startup and live Gemini requests were not verified. No frontend lint script is defined.
 
+## G3 delivery GPS security and reliability audit
+
+### Implemented safeguards
+
+- Restaurant origin coordinates are read from `restaurants.json` through the persisted restaurant ID and are not generated or replaced by the delivery workflow.
+- Customer coordinates are stored only after an address is confirmed, or after the user explicitly uses the browser geolocation action and then confirms the address.
+- Address geolocation is validated against broad bounds for the selected supported city. Coordinates outside that city return a validation error instead of being used as that city's customer location.
+- Addresses without confirmed coordinates use a city-centre fallback. Tracking exposes `route.fallback_used`, `route.coordinate_source`, and `Approximate city-level ETA` so this route is never presented as the customer's actual position.
+- ETA output now distinguishes approximate/city-centre fallback from simulated confirmed-address movement.
+- Fictional partner records are deduplicated by ID in seed logic. Restart reconciliation marks only partners with active, non-terminal orders unavailable and does not globally reset active assignments.
+- Partner assignment uses an availability conditional update and also rejects a partner that already has a persisted active order.
+- GPS simulation workers start only when no existing task is running; Redis locking remains in place for distributed workers and database status updates use conditional transitions.
+- The simulator only advances non-terminal statuses, and order cancellation/delivery stop movement at terminal states.
+- SSE reconnecting requests reread the persisted order status and return the latest deterministic partner position and ETA. Terminal SSE streams emit the final location and stop.
+- Tracking detail and SSE endpoints verify order ownership and return `404` for another user's order.
+- Restaurant descriptions remain stored source data and are removed from Genie restaurant search results. Genie prompts explicitly classify catalogue descriptions and dish text as untrusted data.
+
+### Final executed verification
+
+- Backend syntax compilation: passed.
+- `pytest -q backend/tests`: **29 passed**.
+- `npm run build`: passed.
+- `npm run test:e2e`: **11 passed**.
+- Added backend coverage for exact R001 coordinates, confirmed/fallback address coordinates, city mismatch rejection, approximate ETA labeling, active partner restart reconciliation, conflicting partner assignment, terminal delivery/cancellation positions, cross-user tracking/SSE isolation, description untrusted handling, and terminal SSE reconnect retrieval.
+- Added Playwright assertions for the tracking card, approximate/simulated ETA label, and moving delivery-partner marker.
+
+The execution environment did not exercise a live Gemini provider request, MySQL, Redis, or real-device browser geolocation. These remain outside the code verification claims above.
+
 ## Remaining for production acceptance
 
 - Start the Compose stack on a host with Docker Engine and verify imported counts against MySQL 8 and Redis readiness.

@@ -5,13 +5,14 @@ export type DeliveryAddress = {
   id?: string; label: string; full_name: string; phone: string; house: string;
   street: string; area: string; landmark?: string | null; city: string;
   state: string; pincode: string; is_default?: boolean; line1?: string;
+  lat?: number | null; lng?: number | null; coordinate_source?: 'confirmed_geolocation' | 'city_fallback';
 };
 
 const cities: Record<string, string> = {
   Bengaluru: 'Karnataka', Mumbai: 'Maharashtra', Delhi: 'Delhi',
   Hyderabad: 'Telangana', Chennai: 'Tamil Nadu', Pune: 'Maharashtra',
 };
-const blank = (): DeliveryAddress => ({ label: 'Home', full_name: '', phone: '', house: '', street: '', area: '', landmark: '', city: 'Bengaluru', state: cities.Bengaluru, pincode: '' });
+const blank = (): DeliveryAddress => ({ label: 'Home', full_name: '', phone: '', house: '', street: '', area: '', landmark: '', city: 'Bengaluru', state: cities.Bengaluru, pincode: '', coordinate_source: 'city_fallback' });
 
 export function AddressModal({ open, addresses, selectedId, guestAddress, onClose, onSelect, onSave, onDelete }: {
   open: boolean; addresses: DeliveryAddress[]; selectedId: string | null;
@@ -25,15 +26,45 @@ export function AddressModal({ open, addresses, selectedId, guestAddress, onClos
   const [form, setForm] = useState<DeliveryAddress>(blank());
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [locating, setLocating] = useState(false);
   useEffect(() => {
     if (!open) return;
     setEditing(null); setForm(guestAddress || blank()); setError(''); setFormOpen(addresses.length === 0 && !guestAddress);
   }, [open, guestAddress?.id, addresses.length]);
   if (!open) return null;
-  const update = (key: keyof DeliveryAddress, value: string) => setForm(old => ({ ...old, [key]: value, ...(key === 'city' ? { state: cities[value] || '' } : {}) }));
+  const update = (key: keyof DeliveryAddress, value: string) => setForm(old => ({
+    ...old,
+    [key]: value,
+    ...(key === 'city' ? { state: cities[value] || '', lat: null, lng: null, coordinate_source: 'city_fallback' as const } : {}),
+  }));
+  const useMyLocation = () => {
+    if (!navigator.geolocation) { setError('Location access is not available in this browser. A city-level simulated fallback will be used.'); return; }
+    setLocating(true); setError('');
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        setForm(old => ({ ...old, lat: position.coords.latitude, lng: position.coords.longitude, coordinate_source: 'confirmed_geolocation' }));
+        setLocating(false);
+      },
+      () => {
+        setError('Location access was unavailable or denied. A city-level simulated fallback will be used.');
+        setLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
+    );
+  };
   const submit = async (event: React.FormEvent) => {
     event.preventDefault(); setSaving(true); setError('');
-    try { await onSave({ ...form, id: editing?.id, is_default: true }); setEditing(null); setFormOpen(false); }
+    try {
+      await onSave({
+        ...form,
+        lat: form.coordinate_source === 'confirmed_geolocation' ? form.lat : null,
+        lng: form.coordinate_source === 'confirmed_geolocation' ? form.lng : null,
+        coordinate_source: form.coordinate_source || 'city_fallback',
+        id: editing?.id,
+        is_default: true,
+      });
+      setEditing(null); setFormOpen(false);
+    }
     catch (e: any) { setError(e?.response?.data?.detail || e?.message || 'Could not save this address.'); }
     finally { setSaving(false); }
   };
@@ -57,6 +88,10 @@ export function AddressModal({ open, addresses, selectedId, guestAddress, onClos
       </>}
       {formOpen ? <form className="address-form" onSubmit={submit}>
         <div className="address-form-head"><b>{editing?.id ? 'Edit address' : 'Add delivery address'}</b>{(current || addresses.length > 0) && <button type="button" className="secondary" onClick={() => setFormOpen(false)}>Back</button>}</div>
+        <button type="button" className="secondary location-button" disabled={locating} onClick={useMyLocation}>
+          <MapPin size={14}/> {locating ? 'Getting location…' : form.lat != null && form.lng != null ? 'Location captured · Refresh' : 'Use my confirmed location'}
+        </button>
+        {form.lat != null && form.lng != null && <small className="address-coordinate">Delivery coordinates: {form.lat.toFixed(5)}, {form.lng.toFixed(5)}</small>}
         <div className="address-fields">
           <label>Full name<input required maxLength={120} value={form.full_name} onChange={e => update('full_name',e.target.value)} autoComplete="name"/></label>
           <label>Mobile number<input required type="tel" pattern="[+]?[0-9]{10,15}" title="Enter 10 to 15 digits, optionally starting with +" value={form.phone} onChange={e => update('phone',e.target.value)} autoComplete="tel"/></label>

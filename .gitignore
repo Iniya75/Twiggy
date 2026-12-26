@@ -9,3 +9,13 @@ evaluation-report.json
 backend/twiggy.db
 *.zip
 .zip-stage/
+
+.env.`*
+!.env.example
+.venv/
+venv/
+
+
+test-results/
+playwright-report/
+*.tsbuildinfo

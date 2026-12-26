@@ -19,6 +19,23 @@ def _load(root:Path,name:str)->list[dict[str,Any]]:
     if not csv_path.exists():raise FileNotFoundError(f'Missing {json_path} and {csv_path}')
     with csv_path.open(encoding='utf-8-sig',newline='') as stream:return list(csv.DictReader(stream))
 
+def _normalize_csv_record(record:dict[str,str],fields:tuple[str,...])->dict[str,Any]:
+    integers={'price_band','spice_level','prep_minutes'}
+    decimals={'lat','lng','rating','price'}
+    booleans={'is_open','jain_friendly'}
+    normalized={}
+    for field in fields:
+        value=record.get(field,'')
+        if field in integers:normalized[field]=int(value)
+        elif field in decimals:normalized[field]=float(value)
+        elif field in booleans:
+            lowered=value.strip().lower()
+            if lowered not in {'true','false','1','0'}:raise ValueError(f'{field} must be a boolean')
+            normalized[field]=lowered in {'true','1'}
+        elif field=='allergens':normalized[field]=[item.strip() for item in value.split(';') if item.strip()]
+        else:normalized[field]=value
+    return normalized
+
 def validate_dataset(root:Path|str)->dict[str,Any]:
     root=Path(root)
     rs=_load(root,'restaurants');ds=_load(root,'dishes')
@@ -63,6 +80,20 @@ def validate_dataset(root:Path|str)->dict[str,Any]:
             if len(csv_rows)!=len(records):errors.append(f'{dataset}.csv has {len(csv_rows)} rows but JSON has {len(records)}')
             json_ids={str(row.get('id')) for row in records};csv_ids={str(row.get('id')) for row in csv_rows}
             if json_ids!=csv_ids:errors.append(f'{dataset}.csv IDs do not match JSON IDs')
+            csv_ids_list=[str(row.get('id','')).strip() for row in csv_rows]
+            repeated_csv_ids=sorted(key for key,count in Counter(csv_ids_list).items() if not key or count>1)
+            if repeated_csv_ids:errors.append(f'{dataset}.csv duplicate or empty IDs: {repeated_csv_ids[:20]}')
+            json_by_id={str(row['id']):row for row in records}
+            csv_mismatches=[]
+            for row_number,row in enumerate(csv_rows,1):
+                try:normalized=_normalize_csv_record(row,RESTAURANT_FIELDS if dataset=='restaurants' else DISH_FIELDS)
+                except (ValueError,TypeError) as exc:
+                    csv_mismatches.append({'row':row_number,'id':row.get('id'),'reason':str(exc)});continue
+                expected=json_by_id.get(str(row.get('id')))
+                if expected is not None:
+                    differing=[field for field,value in normalized.items() if expected.get(field)!=value]
+                    if differing:csv_mismatches.append({'row':row_number,'id':row.get('id'),'fields':differing})
+            if csv_mismatches:errors.append(f'{dataset}.csv values do not match JSON for {len(csv_mismatches)} records')
     errors.extend(f'{label} duplicate or empty IDs: {ids[:20]}' for label,ids in duplicates.items() if ids)
     if missing:errors.append(f'{len(missing)} required fields are missing')
     if invalid:errors.append(f'{len(invalid)} records have invalid fields or relationships')
