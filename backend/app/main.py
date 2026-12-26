@@ -88,63 +88,565 @@ class DatabaseConnection:
             else:self.raw.rollback()
         finally:self.raw.close()
 def conn():return DatabaseConnection()
+
 def init_db():
-    if not os.getenv('MYSQL_HOST'):DB.parent.mkdir(parents=True,exist_ok=True)
+    if not os.getenv('MYSQL_HOST'):
+        DB.parent.mkdir(parents=True, exist_ok=True)
+
     with conn() as c:
         if c.mysql:
-            c.executescript('''CREATE TABLE IF NOT EXISTS users(id VARCHAR(64) PRIMARY KEY,email VARCHAR(255) UNIQUE NOT NULL,password VARBINARY(255) NOT NULL,name VARCHAR(255) NOT NULL,phone VARCHAR(64),city VARCHAR(64) NOT NULL,diet VARCHAR(32) NOT NULL,allergens JSON NOT NULL,budget DECIMAL(10,2),created VARCHAR(40) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS restaurants(id VARCHAR(16) PRIMARY KEY,name VARCHAR(255),city VARCHAR(64),cuisine VARCHAR(128),description TEXT,lat DOUBLE,lng DOUBLE,rating DECIMAL(3,2),open_hours VARCHAR(64),is_open TINYINT(1),price_band INT,INDEX idx_rest_city(city),INDEX idx_rest_name(name)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS dishes(id VARCHAR(16) PRIMARY KEY,restaurant_id VARCHAR(16) NOT NULL,name VARCHAR(255),veg_type VARCHAR(16),jain_friendly TINYINT(1),spice_level INT,allergens JSON,price DECIMAL(10,2),prep_minutes INT,rating DECIMAL(3,2),INDEX idx_dish_restaurant(restaurant_id),INDEX idx_dish_name(name),CONSTRAINT fk_dish_restaurant FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS carts(user_id VARCHAR(64) PRIMARY KEY,restaurant_id VARCHAR(16),CONSTRAINT fk_cart_user FOREIGN KEY(user_id) REFERENCES users(id),CONSTRAINT fk_cart_restaurant FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS cart_items(user_id VARCHAR(64),dish_id VARCHAR(16),quantity INT,PRIMARY KEY(user_id,dish_id),CONSTRAINT fk_cart_item_user FOREIGN KEY(user_id) REFERENCES users(id),CONSTRAINT fk_cart_item_dish FOREIGN KEY(dish_id) REFERENCES dishes(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS orders(id VARCHAR(64) PRIMARY KEY,user_id VARCHAR(64) NOT NULL,status VARCHAR(32),total DECIMAL(10,2),items JSON,restaurant_id VARCHAR(16),created VARCHAR(40),payment_method VARCHAR(24) DEFAULT 'COD',payment_status VARCHAR(24) DEFAULT 'PENDING_COD',address_id VARCHAR(64),address_snapshot JSON,delivery_partner VARCHAR(128),delivery_phone VARCHAR(32),tracking_step INT DEFAULT 0,demo_paid_at VARCHAR(40),INDEX idx_order_user_created(user_id,created),CONSTRAINT fk_order_user FOREIGN KEY(user_id) REFERENCES users(id),CONSTRAINT fk_order_restaurant FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS order_items(order_id VARCHAR(64) NOT NULL,dish_id VARCHAR(16) NOT NULL,name VARCHAR(255) NOT NULL,quantity INT NOT NULL,unit_price DECIMAL(10,2) NOT NULL,line_total DECIMAL(10,2) NOT NULL,PRIMARY KEY(order_id,dish_id),INDEX idx_order_item_dish(dish_id),CONSTRAINT fk_order_item_order FOREIGN KEY(order_id) REFERENCES orders(id),CONSTRAINT fk_order_item_dish FOREIGN KEY(dish_id) REFERENCES dishes(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS order_confirmations(id CHAR(32) PRIMARY KEY,user_id VARCHAR(64),fingerprint TEXT,expires DOUBLE,used TINYINT(1) DEFAULT 0,INDEX idx_confirmation_owner(user_id),CONSTRAINT fk_confirmation_user FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS order_status_history(id BIGINT AUTO_INCREMENT PRIMARY KEY,order_id VARCHAR(64),status VARCHAR(32),created VARCHAR(40),INDEX idx_history_order(order_id,id),CONSTRAINT fk_history_order FOREIGN KEY(order_id) REFERENCES orders(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS delivery_partners(id VARCHAR(32) PRIMARY KEY,name VARCHAR(128) NOT NULL,phone VARCHAR(32) NOT NULL,city VARCHAR(64) NOT NULL,available TINYINT(1) NOT NULL DEFAULT 1,INDEX idx_partner_city_available(city,available)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS order_delivery_assignments(id VARCHAR(64) PRIMARY KEY,order_id VARCHAR(64) NOT NULL,partner_id VARCHAR(32) NOT NULL,assigned_at VARCHAR(40) NOT NULL,release_at VARCHAR(40),status VARCHAR(16) NOT NULL DEFAULT 'ASSIGNED',UNIQUE KEY uq_assignment_order(order_id),INDEX idx_assignment_partner_status(partner_id,status),CONSTRAINT fk_assignment_order FOREIGN KEY(order_id) REFERENCES orders(id),CONSTRAINT fk_assignment_partner FOREIGN KEY(partner_id) REFERENCES delivery_partners(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS user_addresses(id VARCHAR(64) PRIMARY KEY,user_id VARCHAR(64),label VARCHAR(128) NOT NULL,line1 VARCHAR(512) NOT NULL,city VARCHAR(64) NOT NULL,lat DOUBLE,lng DOUBLE,is_default TINYINT(1) DEFAULT 0,full_name VARCHAR(128),phone VARCHAR(32),house VARCHAR(128),street VARCHAR(255),area VARCHAR(255),landmark VARCHAR(255),state VARCHAR(128),pincode VARCHAR(12),coordinate_source VARCHAR(32) DEFAULT 'city_fallback',INDEX idx_address_user(user_id),CONSTRAINT fk_address_user FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-            CREATE TABLE IF NOT EXISTS user_preferences(user_id VARCHAR(64) PRIMARY KEY,diet VARCHAR(32) NOT NULL,allergens JSON NOT NULL,budget DECIMAL(10,2),CONSTRAINT fk_preferences_user FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;''')
-            c.execute('CREATE TABLE IF NOT EXISTS agent_conversations(id VARCHAR(64) PRIMARY KEY,user_id VARCHAR(64) NOT NULL,state JSON,created VARCHAR(40),updated VARCHAR(40),INDEX idx_agent_conv_user(user_id,updated),CONSTRAINT fk_agent_conv_user FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
-            c.execute('CREATE TABLE IF NOT EXISTS agent_messages(id VARCHAR(64) PRIMARY KEY,conversation_id VARCHAR(64) NOT NULL,role VARCHAR(16) NOT NULL,content TEXT NOT NULL,tool_events JSON,created VARCHAR(40),INDEX idx_agent_msg_conversation(conversation_id,created),CONSTRAINT fk_agent_message_conv FOREIGN KEY(conversation_id) REFERENCES agent_conversations(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
-            c.execute('CREATE TABLE IF NOT EXISTS group_orders(id VARCHAR(64) PRIMARY KEY,owner_id VARCHAR(64) NOT NULL,restaurant_id VARCHAR(16) NOT NULL,city VARCHAR(64) NOT NULL,invite_hash CHAR(64) NOT NULL UNIQUE,status VARCHAR(16) NOT NULL DEFAULT \'OPEN\',created VARCHAR(40) NOT NULL,expires DOUBLE NOT NULL,INDEX idx_group_owner(owner_id,status),CONSTRAINT fk_group_owner FOREIGN KEY(owner_id) REFERENCES users(id),CONSTRAINT fk_group_restaurant FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
-            c.execute('CREATE TABLE IF NOT EXISTS group_participants(group_id VARCHAR(64) NOT NULL,user_id VARCHAR(64) NOT NULL,joined VARCHAR(40) NOT NULL,PRIMARY KEY(group_id,user_id),INDEX idx_group_participant_user(user_id,group_id),CONSTRAINT fk_group_participant_group FOREIGN KEY(group_id) REFERENCES group_orders(id),CONSTRAINT fk_group_participant_user FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
-            c.execute('CREATE TABLE IF NOT EXISTS group_order_items(group_id VARCHAR(64) NOT NULL,user_id VARCHAR(64) NOT NULL,dish_id VARCHAR(16) NOT NULL,quantity INT NOT NULL,updated VARCHAR(40) NOT NULL,PRIMARY KEY(group_id,user_id,dish_id),CONSTRAINT fk_group_item_group FOREIGN KEY(group_id) REFERENCES group_orders(id),CONSTRAINT fk_group_item_user FOREIGN KEY(user_id) REFERENCES users(id),CONSTRAINT fk_group_item_dish FOREIGN KEY(dish_id) REFERENCES dishes(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
-            c.execute('CREATE TABLE IF NOT EXISTS group_action_requests(group_id VARCHAR(64) NOT NULL,user_id VARCHAR(64) NOT NULL,request_id VARCHAR(64) NOT NULL,created VARCHAR(40) NOT NULL,PRIMARY KEY(group_id,user_id,request_id),CONSTRAINT fk_group_request_group FOREIGN KEY(group_id) REFERENCES group_orders(id),CONSTRAINT fk_group_request_user FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
-        else:c.executescript('''CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,password BLOB NOT NULL,name TEXT NOT NULL,phone TEXT,city TEXT NOT NULL,diet TEXT NOT NULL,allergens TEXT NOT NULL,budget REAL,created TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS restaurants(id TEXT PRIMARY KEY,name TEXT,city TEXT,cuisine TEXT,description TEXT,lat REAL,lng REAL,rating REAL,open_hours TEXT,is_open INTEGER,price_band INTEGER);
-        CREATE TABLE IF NOT EXISTS dishes(id TEXT PRIMARY KEY,restaurant_id TEXT REFERENCES restaurants(id),name TEXT,veg_type TEXT,jain_friendly INTEGER,spice_level INTEGER,allergens TEXT,price REAL,prep_minutes INTEGER,rating REAL);
-        CREATE TABLE IF NOT EXISTS carts(user_id TEXT PRIMARY KEY REFERENCES users(id),restaurant_id TEXT REFERENCES restaurants(id));
-        CREATE TABLE IF NOT EXISTS cart_items(user_id TEXT REFERENCES users(id),dish_id TEXT REFERENCES dishes(id),quantity INTEGER,PRIMARY KEY(user_id,dish_id));
-        CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id),status TEXT,total REAL,items TEXT,restaurant_id TEXT,created TEXT,payment_method TEXT DEFAULT 'COD',payment_status TEXT DEFAULT 'PENDING_COD',address_id TEXT,address_snapshot TEXT,delivery_partner TEXT,delivery_phone TEXT,tracking_step INTEGER DEFAULT 0,demo_paid_at TEXT);
-        CREATE TABLE IF NOT EXISTS order_items(order_id TEXT NOT NULL REFERENCES orders(id),dish_id TEXT NOT NULL REFERENCES dishes(id),name TEXT NOT NULL,quantity INTEGER NOT NULL,unit_price REAL NOT NULL,line_total REAL NOT NULL,PRIMARY KEY(order_id,dish_id));
-        CREATE TABLE IF NOT EXISTS order_confirmations(id TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id),fingerprint TEXT,expires REAL,used INTEGER DEFAULT 0);
-        CREATE TABLE IF NOT EXISTS order_status_history(id INTEGER PRIMARY KEY AUTOINCREMENT,order_id TEXT,status TEXT,created TEXT);
-        CREATE TABLE IF NOT EXISTS user_addresses(id TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id),label TEXT NOT NULL,line1 TEXT NOT NULL,city TEXT NOT NULL,lat REAL,lng REAL,is_default INTEGER DEFAULT 0,full_name TEXT,phone TEXT,house TEXT,street TEXT,area TEXT,landmark TEXT,state TEXT,pincode TEXT,coordinate_source TEXT DEFAULT 'city_fallback');
-        CREATE TABLE IF NOT EXISTS user_preferences(user_id TEXT PRIMARY KEY REFERENCES users(id),diet TEXT NOT NULL,allergens TEXT NOT NULL,budget REAL);
-        CREATE TABLE IF NOT EXISTS agent_conversations(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),state TEXT,created TEXT,updated TEXT);
-        CREATE TABLE IF NOT EXISTS agent_messages(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL REFERENCES agent_conversations(id),role TEXT NOT NULL,content TEXT NOT NULL,tool_events TEXT,created TEXT);
-        CREATE TABLE IF NOT EXISTS delivery_partners(id TEXT PRIMARY KEY,name TEXT NOT NULL,phone TEXT NOT NULL,city TEXT NOT NULL,available INTEGER NOT NULL DEFAULT 1);
-        CREATE TABLE IF NOT EXISTS order_delivery_assignments(id TEXT PRIMARY KEY,order_id TEXT UNIQUE NOT NULL REFERENCES orders(id),partner_id TEXT NOT NULL REFERENCES delivery_partners(id),assigned_at TEXT NOT NULL,release_at TEXT,status TEXT NOT NULL DEFAULT 'ASSIGNED');
-        CREATE INDEX IF NOT EXISTS idx_assignment_partner_status ON order_delivery_assignments(partner_id,status);
-        CREATE TABLE IF NOT EXISTS group_orders(id TEXT PRIMARY KEY,owner_id TEXT NOT NULL REFERENCES users(id),restaurant_id TEXT NOT NULL REFERENCES restaurants(id),city TEXT NOT NULL,invite_hash TEXT NOT NULL UNIQUE,status TEXT NOT NULL DEFAULT 'OPEN',created TEXT NOT NULL,expires REAL NOT NULL);
-        CREATE INDEX IF NOT EXISTS idx_group_owner ON group_orders(owner_id,status);
-        CREATE TABLE IF NOT EXISTS group_participants(group_id TEXT NOT NULL REFERENCES group_orders(id),user_id TEXT NOT NULL REFERENCES users(id),joined TEXT NOT NULL,PRIMARY KEY(group_id,user_id));
-        CREATE INDEX IF NOT EXISTS idx_group_participant_user ON group_participants(user_id,group_id);
-        CREATE TABLE IF NOT EXISTS group_order_items(group_id TEXT NOT NULL REFERENCES group_orders(id),user_id TEXT NOT NULL REFERENCES users(id),dish_id TEXT NOT NULL REFERENCES dishes(id),quantity INTEGER NOT NULL,updated TEXT NOT NULL,PRIMARY KEY(group_id,user_id,dish_id));
-        CREATE TABLE IF NOT EXISTS group_action_requests(group_id TEXT NOT NULL REFERENCES group_orders(id),user_id TEXT NOT NULL REFERENCES users(id),request_id TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(group_id,user_id,request_id));''')
-        if c.mysql:
-            c.execute('CREATE TABLE IF NOT EXISTS wishlist_dishes(user_id VARCHAR(64) NOT NULL,dish_id VARCHAR(16) NOT NULL,created VARCHAR(40) NOT NULL,PRIMARY KEY(user_id,dish_id),INDEX idx_wishlist_created(user_id,created),CONSTRAINT fk_wishlist_user FOREIGN KEY(user_id) REFERENCES users(id),CONSTRAINT fk_wishlist_dish FOREIGN KEY(dish_id) REFERENCES dishes(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
+            c.executescript('''
+            CREATE TABLE IF NOT EXISTS users(
+                id VARCHAR(64) PRIMARY KEY,
+                email VARCHAR(255) UNIQUE NOT NULL,
+                password VARBINARY(255) NOT NULL,
+                name VARCHAR(255) NOT NULL,
+                phone VARCHAR(64),
+                city VARCHAR(64) NOT NULL,
+                diet VARCHAR(32) NOT NULL,
+                allergens JSON NOT NULL,
+                budget DECIMAL(10,2),
+                created VARCHAR(40) NOT NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS restaurants(
+                id VARCHAR(16) PRIMARY KEY,
+                name VARCHAR(255),
+                city VARCHAR(64),
+                cuisine VARCHAR(128),
+                description TEXT,
+                lat DOUBLE,
+                lng DOUBLE,
+                rating DECIMAL(3,2),
+                open_hours VARCHAR(64),
+                is_open TINYINT(1),
+                price_band INT,
+                INDEX idx_rest_city(city),
+                INDEX idx_rest_name(name)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS dishes(
+                id VARCHAR(16) PRIMARY KEY,
+                restaurant_id VARCHAR(16) NOT NULL,
+                name VARCHAR(255),
+                veg_type VARCHAR(16),
+                jain_friendly TINYINT(1),
+                spice_level INT,
+                allergens JSON,
+                price DECIMAL(10,2),
+                prep_minutes INT,
+                rating DECIMAL(3,2),
+                INDEX idx_dish_restaurant(restaurant_id),
+                INDEX idx_dish_name(name),
+                CONSTRAINT fk_dish_restaurant
+                    FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS carts(
+                user_id VARCHAR(64) PRIMARY KEY,
+                restaurant_id VARCHAR(16),
+                CONSTRAINT fk_cart_user
+                    FOREIGN KEY(user_id) REFERENCES users(id),
+                CONSTRAINT fk_cart_restaurant
+                    FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS cart_items(
+                user_id VARCHAR(64),
+                dish_id VARCHAR(16),
+                quantity INT,
+                PRIMARY KEY(user_id,dish_id),
+                CONSTRAINT fk_cart_item_user
+                    FOREIGN KEY(user_id) REFERENCES users(id),
+                CONSTRAINT fk_cart_item_dish
+                    FOREIGN KEY(dish_id) REFERENCES dishes(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS orders(
+                id VARCHAR(64) PRIMARY KEY,
+                user_id VARCHAR(64) NOT NULL,
+                status VARCHAR(32),
+                total DECIMAL(10,2),
+                items JSON,
+                restaurant_id VARCHAR(16),
+                created VARCHAR(40),
+                payment_method VARCHAR(24) DEFAULT 'COD',
+                payment_status VARCHAR(24) DEFAULT 'PENDING_COD',
+                address_id VARCHAR(64),
+                address_snapshot JSON,
+                delivery_partner VARCHAR(128),
+                delivery_phone VARCHAR(32),
+                tracking_step INT DEFAULT 0,
+                demo_paid_at VARCHAR(40),
+                INDEX idx_order_user_created(user_id,created),
+                CONSTRAINT fk_order_user
+                    FOREIGN KEY(user_id) REFERENCES users(id),
+                CONSTRAINT fk_order_restaurant
+                    FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS order_items(
+                order_id VARCHAR(64) NOT NULL,
+                dish_id VARCHAR(16) NOT NULL,
+                name VARCHAR(255) NOT NULL,
+                quantity INT NOT NULL,
+                unit_price DECIMAL(10,2) NOT NULL,
+                line_total DECIMAL(10,2) NOT NULL,
+                PRIMARY KEY(order_id,dish_id),
+                INDEX idx_order_item_dish(dish_id),
+                CONSTRAINT fk_order_item_order
+                    FOREIGN KEY(order_id) REFERENCES orders(id),
+                CONSTRAINT fk_order_item_dish
+                    FOREIGN KEY(dish_id) REFERENCES dishes(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS order_confirmations(
+                id CHAR(32) PRIMARY KEY,
+                user_id VARCHAR(64),
+                fingerprint TEXT,
+                expires DOUBLE,
+                used TINYINT(1) DEFAULT 0,
+                INDEX idx_confirmation_owner(user_id),
+                CONSTRAINT fk_confirmation_user
+                    FOREIGN KEY(user_id) REFERENCES users(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS order_status_history(
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                order_id VARCHAR(64),
+                status VARCHAR(32),
+                created VARCHAR(40),
+                INDEX idx_history_order(order_id,id),
+                CONSTRAINT fk_history_order
+                    FOREIGN KEY(order_id) REFERENCES orders(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS delivery_partners(
+                id VARCHAR(32) PRIMARY KEY,
+                name VARCHAR(128) NOT NULL,
+                phone VARCHAR(32) NOT NULL,
+                city VARCHAR(64) NOT NULL,
+                available TINYINT(1) NOT NULL DEFAULT 1,
+                INDEX idx_partner_city_available(city,available)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS order_delivery_assignments(
+                id VARCHAR(64) PRIMARY KEY,
+                order_id VARCHAR(64) NOT NULL,
+                partner_id VARCHAR(32) NOT NULL,
+                assigned_at VARCHAR(40) NOT NULL,
+                release_at VARCHAR(40),
+                status VARCHAR(16) NOT NULL DEFAULT 'ASSIGNED',
+                UNIQUE KEY uq_assignment_order(order_id),
+                INDEX idx_assignment_partner_status(partner_id,status),
+                CONSTRAINT fk_assignment_order
+                    FOREIGN KEY(order_id) REFERENCES orders(id),
+                CONSTRAINT fk_assignment_partner
+                    FOREIGN KEY(partner_id) REFERENCES delivery_partners(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS user_addresses(
+                id VARCHAR(64) PRIMARY KEY,
+                user_id VARCHAR(64),
+                label VARCHAR(128) NOT NULL,
+                line1 VARCHAR(512) NOT NULL,
+                city VARCHAR(64) NOT NULL,
+                lat DOUBLE,
+                lng DOUBLE,
+                is_default TINYINT(1) DEFAULT 0,
+                full_name VARCHAR(128),
+                phone VARCHAR(32),
+                house VARCHAR(128),
+                street VARCHAR(255),
+                area VARCHAR(255),
+                landmark VARCHAR(255),
+                state VARCHAR(128),
+                pincode VARCHAR(12),
+                coordinate_source VARCHAR(32) DEFAULT 'city_fallback',
+                INDEX idx_address_user(user_id),
+                CONSTRAINT fk_address_user
+                    FOREIGN KEY(user_id) REFERENCES users(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+            CREATE TABLE IF NOT EXISTS user_preferences(
+                user_id VARCHAR(64) PRIMARY KEY,
+                diet VARCHAR(32) NOT NULL,
+                allergens JSON NOT NULL,
+                budget DECIMAL(10,2),
+                CONSTRAINT fk_preferences_user
+                    FOREIGN KEY(user_id) REFERENCES users(id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+            ''')
+
+            # Create agent tables only when they do not already exist.
+            if not c.execute(
+                "SHOW TABLES LIKE 'agent_conversations'"
+            ).fetchone():
+                c.execute('''
+                    CREATE TABLE agent_conversations(
+                        id VARCHAR(64) PRIMARY KEY,
+                        user_id VARCHAR(64) NOT NULL,
+                        state JSON,
+                        created VARCHAR(40),
+                        updated VARCHAR(40),
+                        INDEX idx_agent_conv_user(user_id,updated),
+                        CONSTRAINT fk_agent_conv_user
+                            FOREIGN KEY(user_id) REFERENCES users(id)
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+                ''')
+
+            if not c.execute(
+                "SHOW TABLES LIKE 'agent_messages'"
+            ).fetchone():
+                c.execute('''
+                    CREATE TABLE agent_messages(
+                        id VARCHAR(64) PRIMARY KEY,
+                        conversation_id VARCHAR(64) NOT NULL,
+                        role VARCHAR(16) NOT NULL,
+                        content TEXT NOT NULL,
+                        tool_events JSON,
+                        created VARCHAR(40),
+                        INDEX idx_agent_msg_conversation(conversation_id,created),
+                        CONSTRAINT fk_agent_message_conv
+                            FOREIGN KEY(conversation_id)
+                            REFERENCES agent_conversations(id)
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+                ''')
+
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS group_orders(
+                    id VARCHAR(64) PRIMARY KEY,
+                    owner_id VARCHAR(64) NOT NULL,
+                    restaurant_id VARCHAR(16) NOT NULL,
+                    city VARCHAR(64) NOT NULL,
+                    invite_hash CHAR(64) NOT NULL UNIQUE,
+                    status VARCHAR(16) NOT NULL DEFAULT 'OPEN',
+                    created VARCHAR(40) NOT NULL,
+                    expires DOUBLE NOT NULL,
+                    INDEX idx_group_owner(owner_id,status),
+                    CONSTRAINT fk_group_owner
+                        FOREIGN KEY(owner_id) REFERENCES users(id),
+                    CONSTRAINT fk_group_restaurant
+                        FOREIGN KEY(restaurant_id) REFERENCES restaurants(id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ''')
+
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS group_participants(
+                    group_id VARCHAR(64) NOT NULL,
+                    user_id VARCHAR(64) NOT NULL,
+                    joined VARCHAR(40) NOT NULL,
+                    PRIMARY KEY(group_id,user_id),
+                    INDEX idx_group_participant_user(user_id,group_id),
+                    CONSTRAINT fk_group_participant_group
+                        FOREIGN KEY(group_id) REFERENCES group_orders(id),
+                    CONSTRAINT fk_group_participant_user
+                        FOREIGN KEY(user_id) REFERENCES users(id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ''')
+
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS group_order_items(
+                    group_id VARCHAR(64) NOT NULL,
+                    user_id VARCHAR(64) NOT NULL,
+                    dish_id VARCHAR(16) NOT NULL,
+                    quantity INT NOT NULL,
+                    updated VARCHAR(40) NOT NULL,
+                    PRIMARY KEY(group_id,user_id,dish_id),
+                    CONSTRAINT fk_group_item_group
+                        FOREIGN KEY(group_id) REFERENCES group_orders(id),
+                    CONSTRAINT fk_group_item_user
+                        FOREIGN KEY(user_id) REFERENCES users(id),
+                    CONSTRAINT fk_group_item_dish
+                        FOREIGN KEY(dish_id) REFERENCES dishes(id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ''')
+
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS group_action_requests(
+                    group_id VARCHAR(64) NOT NULL,
+                    user_id VARCHAR(64) NOT NULL,
+                    request_id VARCHAR(64) NOT NULL,
+                    created VARCHAR(40) NOT NULL,
+                    PRIMARY KEY(group_id,user_id,request_id),
+                    CONSTRAINT fk_group_request_group
+                        FOREIGN KEY(group_id) REFERENCES group_orders(id),
+                    CONSTRAINT fk_group_request_user
+                        FOREIGN KEY(user_id) REFERENCES users(id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ''')
+
         else:
-            c.execute('CREATE TABLE IF NOT EXISTS wishlist_dishes(user_id TEXT NOT NULL REFERENCES users(id),dish_id TEXT NOT NULL REFERENCES dishes(id),created TEXT NOT NULL,PRIMARY KEY(user_id,dish_id))')
+            c.executescript('''
+            CREATE TABLE IF NOT EXISTS users(
+                id TEXT PRIMARY KEY,
+                email TEXT UNIQUE NOT NULL,
+                password BLOB NOT NULL,
+                name TEXT NOT NULL,
+                phone TEXT,
+                city TEXT NOT NULL,
+                diet TEXT NOT NULL,
+                allergens TEXT NOT NULL,
+                budget REAL,
+                created TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS restaurants(
+                id TEXT PRIMARY KEY,
+                name TEXT,
+                city TEXT,
+                cuisine TEXT,
+                description TEXT,
+                lat REAL,
+                lng REAL,
+                rating REAL,
+                open_hours TEXT,
+                is_open INTEGER,
+                price_band INTEGER
+            );
+
+            CREATE TABLE IF NOT EXISTS dishes(
+                id TEXT PRIMARY KEY,
+                restaurant_id TEXT REFERENCES restaurants(id),
+                name TEXT,
+                veg_type TEXT,
+                jain_friendly INTEGER,
+                spice_level INTEGER,
+                allergens TEXT,
+                price REAL,
+                prep_minutes INTEGER,
+                rating REAL
+            );
+
+            CREATE TABLE IF NOT EXISTS carts(
+                user_id TEXT PRIMARY KEY REFERENCES users(id),
+                restaurant_id TEXT REFERENCES restaurants(id)
+            );
+
+            CREATE TABLE IF NOT EXISTS cart_items(
+                user_id TEXT REFERENCES users(id),
+                dish_id TEXT REFERENCES dishes(id),
+                quantity INTEGER,
+                PRIMARY KEY(user_id,dish_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS orders(
+                id TEXT PRIMARY KEY,
+                user_id TEXT REFERENCES users(id),
+                status TEXT,
+                total REAL,
+                items TEXT,
+                restaurant_id TEXT,
+                created TEXT,
+                payment_method TEXT DEFAULT 'COD',
+                payment_status TEXT DEFAULT 'PENDING_COD',
+                address_id TEXT,
+                address_snapshot TEXT,
+                delivery_partner TEXT,
+                delivery_phone TEXT,
+                tracking_step INTEGER DEFAULT 0,
+                demo_paid_at TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS order_items(
+                order_id TEXT NOT NULL REFERENCES orders(id),
+                dish_id TEXT NOT NULL REFERENCES dishes(id),
+                name TEXT NOT NULL,
+                quantity INTEGER NOT NULL,
+                unit_price REAL NOT NULL,
+                line_total REAL NOT NULL,
+                PRIMARY KEY(order_id,dish_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS order_confirmations(
+                id TEXT PRIMARY KEY,
+                user_id TEXT REFERENCES users(id),
+                fingerprint TEXT,
+                expires REAL,
+                used INTEGER DEFAULT 0
+            );
+
+            CREATE TABLE IF NOT EXISTS order_status_history(
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_id TEXT,
+                status TEXT,
+                created TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS user_addresses(
+                id TEXT PRIMARY KEY,
+                user_id TEXT REFERENCES users(id),
+                label TEXT NOT NULL,
+                line1 TEXT NOT NULL,
+                city TEXT NOT NULL,
+                lat REAL,
+                lng REAL,
+                is_default INTEGER DEFAULT 0,
+                full_name TEXT,
+                phone TEXT,
+                house TEXT,
+                street TEXT,
+                area TEXT,
+                landmark TEXT,
+                state TEXT,
+                pincode TEXT,
+                coordinate_source TEXT DEFAULT 'city_fallback'
+            );
+
+            CREATE TABLE IF NOT EXISTS user_preferences(
+                user_id TEXT PRIMARY KEY REFERENCES users(id),
+                diet TEXT NOT NULL,
+                allergens TEXT NOT NULL,
+                budget REAL
+            );
+
+            CREATE TABLE IF NOT EXISTS agent_conversations(
+                id TEXT PRIMARY KEY,
+                user_id TEXT NOT NULL REFERENCES users(id),
+                state TEXT,
+                created TEXT,
+                updated TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS agent_messages(
+                id TEXT PRIMARY KEY,
+                conversation_id TEXT NOT NULL REFERENCES agent_conversations(id),
+                role TEXT NOT NULL,
+                content TEXT NOT NULL,
+                tool_events TEXT,
+                created TEXT
+            );
+
+            CREATE TABLE IF NOT EXISTS delivery_partners(
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                phone TEXT NOT NULL,
+                city TEXT NOT NULL,
+                available INTEGER NOT NULL DEFAULT 1
+            );
+
+            CREATE TABLE IF NOT EXISTS order_delivery_assignments(
+                id TEXT PRIMARY KEY,
+                order_id TEXT UNIQUE NOT NULL REFERENCES orders(id),
+                partner_id TEXT NOT NULL REFERENCES delivery_partners(id),
+                assigned_at TEXT NOT NULL,
+                release_at TEXT,
+                status TEXT NOT NULL DEFAULT 'ASSIGNED'
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_assignment_partner_status
+                ON order_delivery_assignments(partner_id,status);
+
+            CREATE TABLE IF NOT EXISTS group_orders(
+                id TEXT PRIMARY KEY,
+                owner_id TEXT NOT NULL REFERENCES users(id),
+                restaurant_id TEXT NOT NULL REFERENCES restaurants(id),
+                city TEXT NOT NULL,
+                invite_hash TEXT NOT NULL UNIQUE,
+                status TEXT NOT NULL DEFAULT 'OPEN',
+                created TEXT NOT NULL,
+                expires REAL NOT NULL
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_group_owner
+                ON group_orders(owner_id,status);
+
+            CREATE TABLE IF NOT EXISTS group_participants(
+                group_id TEXT NOT NULL REFERENCES group_orders(id),
+                user_id TEXT NOT NULL REFERENCES users(id),
+                joined TEXT NOT NULL,
+                PRIMARY KEY(group_id,user_id)
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_group_participant_user
+                ON group_participants(user_id,group_id);
+
+            CREATE TABLE IF NOT EXISTS group_order_items(
+                group_id TEXT NOT NULL REFERENCES group_orders(id),
+                user_id TEXT NOT NULL REFERENCES users(id),
+                dish_id TEXT NOT NULL REFERENCES dishes(id),
+                quantity INTEGER NOT NULL,
+                updated TEXT NOT NULL,
+                PRIMARY KEY(group_id,user_id,dish_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS group_action_requests(
+                group_id TEXT NOT NULL REFERENCES group_orders(id),
+                user_id TEXT NOT NULL REFERENCES users(id),
+                request_id TEXT NOT NULL,
+                created TEXT NOT NULL,
+                PRIMARY KEY(group_id,user_id,request_id)
+            );
+            ''')
+
         if c.mysql:
-            c.execute('CREATE TABLE IF NOT EXISTS agent_approval_claims(approval_id CHAR(32) PRIMARY KEY,user_id VARCHAR(64) NOT NULL,conversation_id VARCHAR(64) NOT NULL,decision VARCHAR(16) NOT NULL,status VARCHAR(24) NOT NULL,created VARCHAR(40) NOT NULL,INDEX idx_agent_approval_owner(user_id,conversation_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
-            c.execute('CREATE TABLE IF NOT EXISTS agent_graph_checkpoints(thread_id VARCHAR(160) PRIMARY KEY,payload LONGBLOB NOT NULL,updated DOUBLE NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS wishlist_dishes(
+                    user_id VARCHAR(64) NOT NULL,
+                    dish_id VARCHAR(16) NOT NULL,
+                    created VARCHAR(40) NOT NULL,
+                    PRIMARY KEY(user_id,dish_id),
+                    INDEX idx_wishlist_created(user_id,created),
+                    CONSTRAINT fk_wishlist_user
+                        FOREIGN KEY(user_id) REFERENCES users(id),
+                    CONSTRAINT fk_wishlist_dish
+                        FOREIGN KEY(dish_id) REFERENCES dishes(id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ''')
         else:
-            c.execute('CREATE TABLE IF NOT EXISTS agent_approval_claims(approval_id TEXT PRIMARY KEY,user_id TEXT NOT NULL,conversation_id TEXT NOT NULL,decision TEXT NOT NULL,status TEXT NOT NULL,created TEXT NOT NULL)')
-            c.execute('CREATE TABLE IF NOT EXISTS agent_graph_checkpoints(thread_id TEXT PRIMARY KEY,payload BLOB NOT NULL,updated REAL NOT NULL)')
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS wishlist_dishes(
+                    user_id TEXT NOT NULL REFERENCES users(id),
+                    dish_id TEXT NOT NULL REFERENCES dishes(id),
+                    created TEXT NOT NULL,
+                    PRIMARY KEY(user_id,dish_id)
+                )
+            ''')
+
+        if c.mysql:
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS agent_approval_claims(
+                    approval_id CHAR(32) PRIMARY KEY,
+                    user_id VARCHAR(64) NOT NULL,
+                    conversation_id VARCHAR(64) NOT NULL,
+                    decision VARCHAR(16) NOT NULL,
+                    status VARCHAR(24) NOT NULL,
+                    created VARCHAR(40) NOT NULL,
+                    INDEX idx_agent_approval_owner(user_id,conversation_id)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ''')
+
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS agent_graph_checkpoints(
+                    thread_id VARCHAR(160) PRIMARY KEY,
+                    payload LONGBLOB NOT NULL,
+                    updated DOUBLE NOT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+            ''')
+        else:
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS agent_approval_claims(
+                    approval_id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    conversation_id TEXT NOT NULL,
+                    decision TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    created TEXT NOT NULL
+                )
+            ''')
+
+            c.execute('''
+                CREATE TABLE IF NOT EXISTS agent_graph_checkpoints(
+                    thread_id TEXT PRIMARY KEY,
+                    payload BLOB NOT NULL,
+                    updated REAL NOT NULL
+                )
+            ''')
+
         _migrate_schema(c)
+
     return seed_data()
+
 
 def _migrate_schema(c):
     columns={
