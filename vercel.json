@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://twiggy-genie-backend-73qp.onrender.com/api/$1"
+    }
+  ]
+}
